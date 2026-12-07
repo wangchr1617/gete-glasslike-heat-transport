@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "Please cite this repository and the accompanying manuscript."
+type: software
+title: "GeTe heat transport data and reproduction workflows"
+repository-code: "https://github.com/wangchr1617/gete-glasslike-heat-transport"
+authors:
+  - family-names: Wang
+    given-names: Changrui
+  - family-names: Li
+    given-names: Yidong
+  - family-names: Li
+    given-names: Kaiqi
+  - family-names: Zhou
+    given-names: Jian
+  - family-names: Sun
+    given-names: Zhimei
+preferred-citation:
+  type: article
+  title: "Collapse of Heat Transport Anisotropy and Collective Orientational Decorrelation in GeTe"
+  authors:
+    - family-names: Wang
+      given-names: Changrui
+    - family-names: Li
+      given-names: Yidong
+    - family-names: Li
+      given-names: Kaiqi
+    - family-names: Zhou
+      given-names: Jian
+    - family-names: Sun
+      given-names: Zhimei

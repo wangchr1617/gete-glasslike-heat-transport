@@ -23,11 +23,11 @@ analysis protocols are given in the manuscript and Supplemental Material.
 PJT summary errors use SEM across independent replicas. Single-trajectory
 `sem_` fields have a different sampling unit. Overlapping spectral windows
 are not independent replicas. Legacy HNEMD errors are identified in
-[archive notes](provenance.md).
+[archive notes](methodology_notes.md).
 
 ## GKMA arrays
 
-`04_D_modal_transport/processed/<T>K/modal_results.npz` contains:
+`data/gkma/processed/<T>K/modal_results.npz` contains:
 
 | Array family | Shape / meaning |
 | --- | --- |
@@ -54,17 +54,17 @@ or sector SEMs; do not treat them as independent errors.
 
 | File | Layout / units |
 | --- | --- |
-| `q_displacement_spectra/*/transverse_spectra.npz` | q=(1,0,0), relative Ge–Te b/c components; all replicas retained |
+| `data/displacement_spectra/*/transverse_spectra.npz` | q=(1,0,0), relative Ge–Te b/c components; all replicas retained |
 | `time_ps`, `relative_transverse_amplitude` | `(5000,)`, `(5000,2)`; complex amplitudes in Å |
 | `q_inverse_angstrom`, `reciprocal_supercell_indices`, `polarization_axes` | Wavevector and polarization metadata |
 | `frequency_20ps_THz`, `frequency_50ps_THz` | `(501,)`, `(1251,)`; frequency grids |
 | `transverse_psd_20ps`, `transverse_psd_50ps` | b+c power summed within each replica, Å²/THz |
 | `segments_20ps`, `segments_50ps` | Hann-window counts, 50% overlap |
-| `S2_vacf/*/mvac.out` | Time and Cartesian VACFs; 0.005 ps spacing |
-| `S2_vacf/volume_outputs/*/*/dos.out` | Angular frequency in ps⁻¹ and Cartesian DOS; divide frequency by 2π for THz |
-| `S3_effective_modes/*/fc2.hdf5`, `POSCAR` | Second-order force constants and primitive cells |
-| `modal_descriptors/*/fc3.hdf5` | Third-order force constants |
-| `modal_descriptors/*/kappa-m151515.hdf5` | `frequency`, `gamma[0]`: `(344,6)`; 15³ mesh |
+| `data/vacf/*/mvac.out` | Time and Cartesian VACFs; 0.005 ps spacing |
+| `data/vacf/volume_outputs/*/*/dos.out` | Angular frequency in ps⁻¹ and Cartesian DOS; divide frequency by 2π for THz |
+| `data/force_constants/*/fc2.hdf5`, `POSCAR` | Second-order force constants and primitive cells |
+| `data/force_constants/*/fc3.hdf5` | Third-order force constants |
+| `data/force_constants/*/kappa-m151515.hdf5` | `frequency`, `gamma[0]`: `(344,6)`; 15³ mesh |
 
 `gamma` is a half-linewidth in ordinary THz; `tau_ps=1/(4*pi*gamma)`.
 Group-velocity magnitudes are in THz Å (×100 for m/s). Descriptor plots retain
@@ -73,14 +73,14 @@ The VACF envelope uses Hilbert magnitude clipped to `[1e-8,1]` before `log10`.
 Centroid tables use angular-frequency bands [3,6], [6,12], [12,20] ps⁻¹ and
 relative volumes 0.99, 1, 1.01.
 
-## Additional data / 补充数据
+## Directional GK, reprojection, benchmark and structures
 
 | Location | Contents |
 | --- | --- |
-| Results B `native_pjt_7temp_*` | Seven-temperature replica means, sample SEM, and native-cell trajectories |
-| Results B added `order_timeseries.csv` | Time (ps), site-mean Ge PJT amplitude (Å), and collective/local order ratio |
-| `directional_heat_current/` | Polar-axis minus the average basal-plane conductivity in W m⁻¹ K⁻¹ with 30–50 ps cutoff comparisons |
+| Data PJT `native_pjt_7temp_*` | Seven-temperature replica means, sample SEM, and native-cell trajectories |
+| Data PJT `order_timeseries.csv` | Time (ps), site-mean Ge PJT amplitude (Å), and collective/local order ratio |
+| `data/directional_gk/` | Polar-axis minus the average basal-plane conductivity in W m⁻¹ K⁻¹ with 30–50 ps cutoff comparisons |
 | Results D `signed_frequency_counts.csv` | Effective-basis dimension, counts, and fractional weights |
-| `negative_curvature_reprojection/` | Matched trajectory, static coordinate/metric and folded-wave-vector projection summaries |
-| `computational_benchmark/` | GPU wall seconds, integration steps, CPU block seconds and throughput in ns/day |
-| `structure_models/` | Structural snapshots in Å and local-displacement or eigenmode vectors |
+| `data/reprojection/` | Matched trajectory, static coordinate/metric and folded-wave-vector projection summaries |
+| `data/benchmark/` | GPU wall seconds, integration steps, CPU block seconds and throughput in ns/day |
+| `data/structures/` | Structural snapshots in Å and local-displacement or eigenmode vectors |

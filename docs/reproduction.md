@@ -1,114 +1,88 @@
-# Running the calculations
-
-Run the following commands from the repository root. Use a dedicated Python
-3.12 environment; outputs default to `minimal_reproduction/outputs/`.
+# Reproduction guide
 
 ## Tables and figures
 
-```sh
-python -m pip install -r minimal_reproduction/requirements.txt
-python minimal_reproduction/rebuild_tables.py
-python minimal_reproduction/reproduce_figures.py
-```
+Install the [core environment](../requirements/core.txt) and the package with
+`python -m pip install -e .` from the checkout. Run `gete-rebuild-tables`
+and `gete-reproduce-figures`. To plot a subset, pass `--only 3 S4 S6`.
+Use `--formats png pdf svg` to include vector exports. Both commands accept
+`--output-dir`. Generated files inside the checkout go under `outputs/`.
+For an installed package outside the checkout, set `GETE_TRANSPORT_ROOT` to
+the data checkout.
 
-Use `--only 3 S4 S6` to select figures, `--formats png pdf svg` for additional
-exports, or `--output-dir minimal_reproduction/outputs/recheck` for a new output
-root. These options apply to `reproduce_figures.py`. Dependency snapshots are
-in `requirements-locked.txt` and `requirements-linewidths-locked.txt`.
-
-## GPUMD runs
+## GPUMD cases
 
 ```sh
-python minimal_reproduction/prepare_case.py --list
-python minimal_reproduction/prepare_case.py --case A/585K/para
-cd minimal_reproduction/outputs/runs/A/585K/para
+gete-prepare-case --list
+gete-prepare-case --case B/570K/traj_01
+cd outputs/runs/B/570K/traj_01
 gpumd
 ```
 
-The assembler copies the model, potential, run control and any required
-eigenvectors into a new directory. Existing destinations are refused. Case
-prefixes are `A`, `B`, `C`, `D` and `VACF`; use `--case all` to assemble all cases.
-GPUMD needs CUDA and support for the commands in the archived `run.in` files.
-The original GPUMD commit/CUDA build is not recorded.
+Prefixes A, B, C, D and VACF denote HNEMD, native PJT, fixed-metric,
+GKMA and VACF respectively. The assembler copies the effective inputs and
+records each source SHA-256 in `input_sources.json`. Pass `--case all`
+to assemble every case. Existing case directories are refused. GPUMD
+requires CUDA and support for the commands in the supplied `run.in`.
+The archive does not record the GPUMD commit or CUDA build for every run.
 
-## New trajectory postprocessing
+## Trajectory analysis
 
-After running the corresponding prepared cases:
+From the repository root, with newly generated trajectories:
 
 ```sh
-python minimal_reproduction/postprocess/pjt.py minimal_reproduction/outputs/runs/B/585K/traj_01
-python minimal_reproduction/postprocess/gkma.py minimal_reproduction/outputs/runs/D/585K --traj 1
-python minimal_reproduction/postprocess/gkma.py minimal_reproduction/outputs/runs/D/585K --combine
-python minimal_reproduction/postprocess/gkma.py minimal_reproduction/outputs/runs/D/585K --validate
-python minimal_reproduction/postprocess/displacement.py --case all --source-root minimal_reproduction/outputs/runs --output-dir minimal_reproduction/outputs/new_displacement
+python -m gete_transport.postprocess.pjt outputs/runs/B/585K/traj_01
+python -m gete_transport.postprocess.gkma outputs/runs/D/585K --traj 1
+python -m gete_transport.postprocess.gkma outputs/runs/D/585K --combine
+python -m gete_transport.postprocess.gkma outputs/runs/D/585K --validate
+python -m gete_transport.postprocess.displacement --case all --source-root outputs/runs --output-dir outputs/displacement
 ```
 
-For GKMA, process each replica with `--traj N` before combining. The PJT command
-also accepts C cases. Raw position and modal heat-current files are not bundled;
-new production runs require several GB per trajectory, with GKMA heat-current
-files around 12 GB each.
+Process each GKMA replica with `--traj N` before combining. PJT analysis also
+accepts fixed-metric cases. Generate position and modal heat-current trajectories
+with GPUMD before running these commands. A full GKMA trajectory requires
+roughly 12 GB for the heat-current output.
 
 ## Force constants and eigenvectors
 
-```sh
-python -m pip install -r minimal_reproduction/requirements-force-constants.txt
-python minimal_reproduction/force_constants/prepare.py --temperature 585 --output-dir minimal_reproduction/outputs/fc_585K
-```
-
-Run GPUMD in each generated `force_eval/structure_XXXX/` directory, then:
+Install [force-constant dependencies](../requirements/force_constants.txt).
+Prepare the displacement cases, run GPUMD in each generated
+`force_eval/structure_XXXX/` directory, then fit and export.
 
 ```sh
-python minimal_reproduction/force_constants/extract_forces.py minimal_reproduction/outputs/fc_585K
-python minimal_reproduction/force_constants/extract_ifcs.py minimal_reproduction/outputs/fc_585K --n-jobs 1
-python minimal_reproduction/force_constants/convert_fc_to_hdf5.py minimal_reproduction/outputs/fc_585K
-python minimal_reproduction/force_constants/convert_eigenvectors.py 05_supplemental/S3_effective_modes/585K/fc2.hdf5 04_D_modal_transport/inputs/585K/model.xyz minimal_reproduction/outputs/eigenvector_585K.in
+python -m gete_transport.force_constants.prepare --temperature 585 --output-dir outputs/fc_585K
+python -m gete_transport.force_constants.extract_forces outputs/fc_585K
+python -m gete_transport.force_constants.extract_ifcs outputs/fc_585K --n-jobs 1
+python -m gete_transport.force_constants.convert_fc_to_hdf5 outputs/fc_585K
+python -m gete_transport.force_constants.convert_eigenvectors data/force_constants/585K/fc2.hdf5 simulations/gpumd/gkma/585K/model.xyz outputs/eigenvector_585K.in
 ```
 
-All generated force files are required for fitting. Use archived eigenvectors
-with archived modal data; a regenerated basis belongs with a new GKMA run.
-Fitting requires substantial RAM. Parameters are defined in the scripts and
-described in the Supplemental Material.
+The fit uses all 500 force evaluations and requires substantial memory.
+Keep each GKMA trajectory paired with the eigenvector basis used to generate it.
 
-For three-phonon calculations, install `requirements-linewidths.txt` in a
-**separate** Python 3.12 environment: its phonopy version differs from the
-figure environment. Then:
+For three-phonon linewidths, create a separate Python 3.12 environment
+with [linewidth dependencies](../requirements/linewidths.txt) and install the
+package there with `python -m pip install --no-deps -e .`. The linewidth
+calculation and figure workflow use different Phonopy versions.
 
 ```sh
-python minimal_reproduction/force_constants/linewidths.py --temperature 300 --output-dir minimal_reproduction/outputs/linewidth_check_300K --check-inputs
-python minimal_reproduction/force_constants/linewidths.py --temperature 300 --output-dir minimal_reproduction/outputs/linewidth_rerun_300K
+python -m gete_transport.force_constants.linewidths --temperature 300 --output-dir outputs/linewidth_check_300K --check-inputs
 ```
 
-`--check-inputs` loads the inputs without running scattering calculations.
-Additional utilities for cell construction and VACF centroids are in
-`force_constants/` and `postprocess/`.
+Omit `--check-inputs` and choose a fresh output directory to calculate
+scattering.
 
-See [data definitions](data_dictionary.md) and [archive notes](provenance.md).
+## OVITO structure panels
 
-## Additional workflows / 其他复现流程
+The [structure inputs](../data/structures/) use angstrom coordinates.
+For Fig. S2, load `alpha_GeTe_R3m_unitcell.vasp` or
+`alpha_GeTe_R3m_slab.xyz` and show the Ge and Te sublattices and the cell
+orientation. For Fig. S5, load the 432-atom cubic and rhombohedral cells
+and overlay the corresponding `*_ge_dipoles.xyz` vectors. For Fig. S9(a),
+load `neg_mode99_585K_686.xyz` and display the eigenmode vectors. The
+reference Fig. S9 also includes a projected spectrum in panel (b).
 
-`prepare_case.py --case B/570K/traj_01` uses the existing 570 K transport
-model. The same layout covers 580, 590 and 600 K. The table command rebuilds
-the seven-temperature order statistics and verifies the signed-frequency
-counts. Results for S2 and S5 include the archived directional estimates
-and benchmark timings.
+## LAMMPS benchmark
 
-Fig. S2 uses the rhombohedral cell and slab in `structure_models/`. Fig. S5
-uses the two 432-atom metric cells and corresponding Ge vectors. Fig. S9(a)
-uses the 686-atom signed mode. Import the matching structure and vector
-files into OVITO and display the unit cell and displacement vectors. S9(b)
-is the archived negative-frequency spectrum in the reference PNG.
-
-Generate the LAMMPS cell from the existing 585 K model:
-
-```sh
-python 05_supplemental/computational_benchmark/prepare_box.py
-```
-
-The output is `minimal_reproduction/outputs/computational_benchmark/model.data`.
-The printed hashes and cell metadata can be compared with `box.json`. To
-build the GPL-2.0-or-later plugin on Linux, set `LAMMPS_PREFIX` and
-`LAMMPS_HEADERS` for a matching MPI-enabled LAMMPS 2 Aug 2023 build, and
-run the archived `build_plugin.sh`. Before invoking the LAMMPS input,
-load the generated plugin and copy the `in.*` templates into the output
-case directory so `in.common` can read the generated model. The timing run
-uses 1 fs NVT steps with the external field and trajectory output disabled.
+See [benchmark setup](../simulations/lammps_benchmark/README.md) for the
+model generator, plugin build command and timing templates.

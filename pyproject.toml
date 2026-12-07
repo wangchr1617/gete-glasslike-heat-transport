@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gete-transport"
+version = "0.1.0"
+description = "Reproduction workflows for heat transport in GeTe"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "numpy>=1.26", "scipy", "pandas", "matplotlib>=3.8",
+  "seaborn", "h5py", "phonopy", "seekpath",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.11"]
+force-constants = ["ase", "hiphive", "scikit-learn"]
+
+[project.scripts]
+gete-transport = "gete_transport.cli:main"
+gete-rebuild-tables = "gete_transport.tables:main"
+gete-reproduce-figures = "gete_transport.reproduce_figures:main"
+gete-prepare-case = "gete_transport.prepare_case:main"
+gete-prepare-box = "gete_transport.benchmark.prepare_box:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = ["data", "figures", "simulations"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

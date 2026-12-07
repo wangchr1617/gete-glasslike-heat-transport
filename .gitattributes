@@ -2,3 +2,12 @@
 * -text
 *.vasp whitespace=-blank-at-eol
 nep.txt whitespace=-blank-at-eol
+
+# Normalize public source and documentation only.
+*.py text eol=lf
+*.md text eol=lf
+*.sh text eol=lf
+*.toml text eol=lf
+*.cff text eol=lf
+requirements/*.txt text eol=lf
+Makefile text eol=lf
