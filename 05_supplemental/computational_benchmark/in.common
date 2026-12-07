@@ -1,0 +1,11 @@
+units metal
+atom_style atomic
+boundary p p p
+newton on
+read_data model.data
+pair_style zipoli/curioni cap3
+pair_coeff * * Ge Te
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+timestep 0.001
+velocity all create 585.0 80870 mom yes rot no dist gaussian

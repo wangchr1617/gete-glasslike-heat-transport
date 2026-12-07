@@ -12,7 +12,7 @@ import os
 import json
 
 import h5py
-from _figure_style import output_path, save_figure
+from _figure_style import ROOT, output_path, save_figure
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -22,7 +22,7 @@ import numpy as np
 
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-PROJECT_ROOT = os.path.dirname(os.path.dirname(SCRIPT_DIR))
+PROJECT_ROOT = ROOT
 WTE = os.path.join(PROJECT_ROOT, "05_supplemental", "S3_effective_modes")
 OUTPUT = str(output_path("fig_s06_modal_transport_descriptors.png"))
 T_ALL = (300, 400, 500, 550, 585, 600, 650, 700, 800)

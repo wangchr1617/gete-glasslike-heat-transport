@@ -44,7 +44,7 @@ def prepare(case,destination):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--list",action="store_true")
-    p.add_argument("--case",help="For example A/585K/para, B/585K/traj_01, D/585K/traj_01; or all")
+    p.add_argument("--case",help="For example A/585K/para, B/570K/traj_01, D/585K/traj_01; or all")
     p.add_argument("--output-dir",type=Path,default=DEFAULT_OUTPUT/"runs")
     args=p.parse_args()
     available=cases()

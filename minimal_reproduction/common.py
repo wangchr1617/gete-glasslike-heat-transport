@@ -5,6 +5,8 @@ import hashlib
 import json
 import numpy as np
 
+trapezoid = np.trapezoid if hasattr(np, "trapezoid") else np.trapz
+
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_OUTPUT = ROOT / "minimal_reproduction" / "outputs"
 TEMPERATURES = (300,400,500,550,585,600,650,700,800)
@@ -71,4 +73,4 @@ def positive_integral(t,c,cap=None):
     stop=int(crossing[0]+1) if len(crossing) else len(c)
     if cap is not None:
         stop=min(stop,int(np.searchsorted(t,cap,side="right")))
-    return float(np.trapezoid(c[:stop],t[:stop]))
+    return float(trapezoid(c[:stop],t[:stop]))

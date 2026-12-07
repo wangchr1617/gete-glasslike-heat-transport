@@ -7,7 +7,7 @@ import csv
 import json
 import os
 
-from _figure_style import output_path, save_figure
+from _figure_style import ROOT, output_path, save_figure
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -19,7 +19,7 @@ import seaborn as sns
 
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-PROJECT_ROOT = os.path.dirname(os.path.dirname(SCRIPT_DIR))
+PROJECT_ROOT = ROOT
 DATA = os.path.join(PROJECT_ROOT, "02_B_pjt_dynamics", "replicas")
 OUTPUT_STEM = str(output_path("fig_02_pjt_dynamics"))
 OUTPUT = f"{OUTPUT_STEM}.png"
@@ -92,51 +92,26 @@ grid = fig.add_gridspec(
     left=0.070, right=0.992, bottom=0.21, top=0.90,
 )
 
-# (a) Discrete state portrait. No line is drawn between the three temperatures.
+# (a) Seven independent temperature means.
 ax = fig.add_subplot(grid[0, 0])
-marker_area = np.full(3, 42.0)  # Equal area; shape identifies temperature.
-for index, temperature in enumerate(TEMPERATURES):
-    ax.errorbar(
-        local[index], collective[index], xerr=local_sem[index], yerr=collective_sem[index],
-        marker="none", color=TEMP_COLORS[temperature], linestyle="none",
-        capsize=2.0, capthick=0.75, elinewidth=0.75, zorder=3,
-    )
-    ax.scatter(
-        local[index], collective[index], s=marker_area[index],
-        marker=TEMP_MARKERS[temperature], facecolor="white",
-        edgecolor=TEMP_COLORS[temperature], linewidth=1.3,
-        zorder=5,
-    )
-ax.set_xlim(0.338, 0.364)
-ax.set_ylim(0, 0.53)
-ax.set_xlabel("Mean local PJT amplitude (Å)", labelpad=3)
-ax.set_ylabel("Collective/local PJT ratio", labelpad=3)
-ax.set_title("(a)", fontsize=9, fontweight="bold", loc="center", pad=3)
-label_positions = {
-    550: (0.350, 0.500),
-    585: (0.344, 0.105),
-    650: (0.355, 0.042),
-}
-for temperature in TEMPERATURES:
-    ax.text(
-        *label_positions[temperature], f"{temperature} K",
-        color=TEMP_COLORS[temperature], fontsize=6.9,
-        ha="left", va="center",
-    )
-
-# A light outline separates the numerical inset from the state-portrait axes.
-from matplotlib.patches import Rectangle
-ax.add_patch(Rectangle((0.06, 0.41), 0.92, 0.425, transform=ax.transAxes,
-                       fill=False, edgecolor="#B0B0B0", linewidth=0.45, zorder=1))
-# Direct numerical encoding makes the 585/550 K relaxation ratio auditable.
-ax.text(0.09, 0.78, "Collective relaxation (ps)", transform=ax.transAxes,
-        fontsize=6.9, weight="bold", va="center")
-for i, temperature in enumerate(TEMPERATURES):
-    y = 0.68 - 0.11*i
-    ax.text(0.09, y, f"{temperature} K", transform=ax.transAxes, fontsize=6.9,
-            color=TEMP_COLORS[temperature], va="center")
-    ax.text(0.95, y, f"{tau_collective[i]:.3f} ± {tau_collective_sem[i]:.3f}",
-            transform=ax.transAxes, fontsize=6.9, ha="right", va="center")
+with (ROOT / "02_B_pjt_dynamics/native_pjt_7temp_summary.json").open() as stream:
+    points = json.load(stream)["points"]
+offsets = [(-4, 5), (-5, 1), (4, 1), (4, 9), (1, -11), (5, 4), (-3, 5)]
+for index, (point, offset) in enumerate(zip(points, offsets, strict=True)):
+    t = point["temperature_K"]
+    x, y = (point[key] for key in ("mean_local_pjt_A", "mean_collective_order_ratio"))
+    color = plt.cm.colors.LinearSegmentedColormap.from_list(
+        "pjt", ["#33539E", "#8877B1", "#A45280"])(index / 6)
+    ax.errorbar(x["mean"], y["mean"], xerr=x["sem"], yerr=y["sem"],
+                fmt="D" if t == 585 else "o", color=color,
+                mfc=color if t == 585 else "white", capsize=1.6, markersize=4)
+    ax.annotate(f"{t} K", (x["mean"], y["mean"]), xytext=offset,
+                textcoords="offset points", color=color, fontsize=6.8,
+                ha="right" if index in (0, 1, 6) else "left", va="center",
+                fontweight="bold" if t == 585 else "normal")
+ax.set(xlim=(.339,.363), ylim=(0,.54), xlabel="Mean local PJT amplitude (Å)",
+       ylabel="Collective/local PJT ratio")
+ax.set_title("(a)", fontsize=9, fontweight="bold", pad=3)
 
 # (b) Replica-resolved local and collective connected correlations.
 # Fixed inset geometry avoids the excessive whitespace that nested constrained

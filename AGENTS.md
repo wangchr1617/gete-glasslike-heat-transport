@@ -1,8 +1,8 @@
 # Repository conventions
 
-This repository follows Results A–D and Supplemental Material text sections
-S1–S5, which contain six supplemental figures. Use the bilingual README's figure
-map: legacy supplemental directory prefixes are not the current figure numbers.
+The dataset follows Results A–D, Supplemental Material sections S1–S6,
+figures S1–S11 and tables S1–S5. Use the supplemental figure map.
+Historical directory prefixes identify archives and remain stable.
 
 Keep public documentation concise: file contents, commands and necessary data
 definitions. Scientific results and their interpretation belong in the manuscript.

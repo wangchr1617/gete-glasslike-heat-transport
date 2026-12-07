@@ -11,7 +11,7 @@ k-path: Standard R3m primitive-cell path, densified from seekpath anchors.
 Requires: conda activate thc (phonopy + ase + seekpath).
 """
 
-from _figure_style import output_path, save_figure
+from _figure_style import ROOT, output_path, save_figure
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -24,7 +24,7 @@ import os
 
 # === Paths ===
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-PROJECT_ROOT = os.path.dirname(os.path.dirname(SCRIPT_DIR))
+PROJECT_ROOT = ROOT
 WTE_RTA = os.path.join(PROJECT_ROOT, '05_supplemental', 'S3_effective_modes')
 OUTPUT = str(output_path('fig_s04_phonon_participation.png'))
 

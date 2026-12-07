@@ -77,6 +77,54 @@ def modal():
                              kappa_density_W_mK_per_THz=float(v)) for i,v in enumerate(density))
     return rows,modes,bins
 
+def additional_tables(output):
+    pjt_root = ROOT / "02_B_pjt_dynamics"
+    points = json.loads((pjt_root / "native_pjt_7temp_summary.json").read_text())["points"]
+    result = []
+    for point in points:
+        t = point["temperature_K"]
+        means = []
+        for replica in sorted((pjt_root / "replicas" / f"{t}K").glob("traj_*")):
+            series = replica / "order_timeseries.csv"
+            if series.exists():
+                array = np.genfromtxt(series, delimiter=",", names=True)
+                means.append([array["mean_local_pjt_A"].mean(), array["order_ratio"].mean()])
+            else:
+                entry = json.loads((replica / "summary.json").read_text())
+                means.append([entry["mean_local_pjt_A"], entry["mean_collective_order_ratio"]])
+        mean = np.mean(means, axis=0)
+        sem = np.std(means, axis=0, ddof=1) / np.sqrt(len(means))
+        keys = ("mean_local_pjt_A", "mean_collective_order_ratio")
+        np.testing.assert_allclose(mean, [point[k]["mean"] for k in keys], atol=1e-9, rtol=0)
+        np.testing.assert_allclose(sem, [point[k]["sem"] for k in keys], atol=1e-9, rtol=0)
+        result.append(dict(temperature_K=t, replicas=len(means), local_A=mean[0],
+                           local_sem_A=sem[0], order_ratio=mean[1], order_sem=sem[1]))
+    write_csv(output / "pjt_seven_temperatures.csv", result)
+
+    modal_root = ROOT / "04_D_modal_transport"
+    counts = read_csv(modal_root / "signed_frequency_counts.csv")
+    for row in counts:
+        t = row["temperature_K"]
+        values = np.fromfile(modal_root / f"inputs/{t}K/eigenvector.in", dtype="<f4", count=2058)
+        nu = np.sign(values) * np.sqrt(np.abs(values)) / (2 * np.pi)
+        assert len(nu) == int(row["basis_dimensions"])
+        for threshold, field in [(0, "count_nu_lt_0"), (-.01, "count_nu_lt_minus_0p01_THz"),
+                                 (-.2, "count_nu_lt_minus_0p2_THz")]:
+            assert np.count_nonzero(nu < threshold) == int(row[field])
+    write_csv(output / "table_s3_signed_frequency_counts.csv", counts)
+
+    supplemental = ROOT / "05_supplemental"
+    direction = supplemental / "directional_heat_current"
+    small = json.loads((direction / "native-summary.json").read_text())["by_cutoff_ps"]["50"]
+    large = json.loads((direction / "large-cell-rtc-summary.json").read_text())["estimates"]["hann_50ps"]
+    (output / "table_s2_directional_gk.json").write_text(
+        json.dumps({"686_atom_GKMA": small, "23040_atom_GK": large}, indent=2) + "\n")
+    bench = supplemental / "computational_benchmark"
+    gpu = json.loads((bench / "gpu-archive.json").read_text())
+    cpu = json.loads((bench / "timing.json").read_text())
+    (output / "table_s5_benchmark.json").write_text(
+        json.dumps({"gpu_archive": gpu, "cpu_timing": cpu}, indent=2) + "\n")
+
 def rebuild(output):
     output=output_dir(output)/"tables"
     write_csv(output/"tensor_transport.csv",native())
@@ -90,6 +138,7 @@ def rebuild(output):
     write_csv(output/"signed_frequency_density.csv",bins)
     from postprocess.vacf_centroids import rebuild as rebuild_centroids
     rebuild_centroids(output.parent)
+    additional_tables(output)
     print(f"Rebuilt tables: {output}")
 
 if __name__=="__main__":

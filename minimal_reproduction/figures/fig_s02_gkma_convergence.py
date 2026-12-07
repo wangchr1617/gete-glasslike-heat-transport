@@ -6,7 +6,7 @@ from __future__ import annotations
 import json
 import os
 
-from _figure_style import output_path, save_figure
+from _figure_style import ROOT, output_path, save_figure
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -16,7 +16,7 @@ import numpy as np
 
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-PROJECT_ROOT = os.path.dirname(os.path.dirname(SCRIPT_DIR))
+PROJECT_ROOT = ROOT
 GKMA = os.path.join(PROJECT_ROOT, "04_D_modal_transport", "processed")
 OUTPUT = str(output_path("fig_s02_gkma_convergence.png"))
 TEMPERATURES = np.asarray([300, 400, 500, 550, 585, 600, 650, 700, 800])

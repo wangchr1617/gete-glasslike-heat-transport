@@ -1,0 +1,10 @@
+# Native PJT dynamics, T=590 K, replica 1
+potential nep.txt
+velocity 590 seed 15901
+time_step 0.5
+ensemble nvt_nhc 590 590 100
+run 400000
+ensemble nve
+dump_xyz 40 dump.xyz
+dump_thermo 2000
+run 200000

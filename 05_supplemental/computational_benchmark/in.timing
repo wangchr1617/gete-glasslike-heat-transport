@@ -1,0 +1,9 @@
+include in.common
+fix bath all nvt temp 585.0 585.0 0.1 tchain 4
+thermo 1000
+thermo_style custom step
+thermo_modify lost error flush yes
+run 1000
+run 5000 pre no
+run 5000 pre no
+run 5000 pre no

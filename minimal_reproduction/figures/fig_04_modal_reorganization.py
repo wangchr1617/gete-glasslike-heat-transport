@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from _figure_style import output_path, save_figure
+from _figure_style import ROOT, output_path, save_figure
 import matplotlib
 
 matplotlib.use("Agg")
@@ -23,7 +23,6 @@ import pandas as pd
 
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent.parent
 GKMA = ROOT / "04_D_modal_transport" / "processed"
 WTE_RTA = ROOT / "05_supplemental" / "S3_effective_modes"
 HNEMD_CSV = ROOT / "01_A_tensor_transport" / "hnemd_tensor_source.csv"
@@ -42,27 +41,6 @@ COLORS = {
 }
 
 apply_style()
-
-
-def effective_gamma_frequencies() -> tuple[np.ndarray, np.ndarray]:
-    import phonopy
-    from phonopy.interface.vasp import read_vasp
-
-    positive, negative_magnitude = [], []
-    for temperature in TEMPERATURES:
-        directory = WTE_RTA / f"{temperature}K"
-        phonon = phonopy.load(
-            unitcell=read_vasp(directory / "POSCAR"),
-            supercell_matrix=np.diag([7, 7, 7]),
-            primitive_matrix=np.eye(3),
-            force_constants_filename=directory / "fc2.hdf5",
-            produce_fc=False,
-        )
-        phonon.run_qpoints([[0, 0, 0]])
-        frequency = np.asarray(phonon.qpoints.frequencies[0])
-        positive.append(frequency[3])
-        negative_magnitude.append(abs(frequency[0]))
-    return np.asarray(positive), np.asarray(negative_magnitude)
 
 
 def read_modes(temperature: int) -> tuple[np.ndarray, np.ndarray]:
@@ -104,10 +82,11 @@ def transport_on_common_grid() -> tuple[np.ndarray, np.ndarray, np.ndarray, np.n
     return hnemd_value, hnemd_sem, np.asarray(gkma_value), np.asarray(gkma_sem)
 
 
-positive, negative = effective_gamma_frequencies()
+negative_fraction = []
 spectra, sectors = [], []
 for temperature in TEMPERATURES:
     frequency, kappa_mode = read_modes(int(temperature))
+    negative_fraction.append(100 * np.mean(frequency < 0))
     spectra.append(np.histogram(frequency, bins=BIN_EDGES, weights=kappa_mode)[0] / BIN_WIDTH)
     sectors.append(
         [
@@ -133,21 +112,14 @@ ax_a, ax_b, ax_c, ax_d = axes.ravel()
 fig.subplots_adjust(left=0.105, right=0.905, bottom=0.115, top=0.95,
                     wspace=0.20, hspace=0.36)
 
-# (a) Effective Γ-point curvatures.
-ax_a.axvline(TC, color=COLORS["grey"], linestyle="--", linewidth=1, alpha=0.7)
-ax_a.plot(
-    TEMPERATURES, positive, "o-", color=COLORS["navy"], linewidth=1.4,
-    markersize=4.7, markerfacecolor="white", markeredgewidth=1.2,
-    label="Positive optical",
-)
-ax_a.plot(
-    TEMPERATURES, negative, "s-", color=COLORS["sky"], linewidth=1.4,
-    markersize=4.7, markerfacecolor="white", markeredgewidth=1.2,
-    label="|Negative|",
-)
-ax_a.set(xlim=(280, 820), ylim=(0.2, 3.6), xlabel="Temperature (K)", ylabel="Γ-point effective frequency (THz)")
-ax_a.legend(loc="upper right", fontsize=7.2, frameon=True, framealpha=0.88,
-            edgecolor="#CCCCCC", handlelength=1.25, labelspacing=0.35)
+# (a) Negative-curvature dimension in the full fitted basis.
+ax_a.axvline(TC, color=COLORS["grey"], linestyle="--", linewidth=1)
+ax_a.plot(TEMPERATURES, negative_fraction, "o-", color=COLORS["lavender"],
+          markerfacecolor="white", label=r"$\nu < 0$")
+ax_a.set(xlim=(280, 820), ylim=(-.4, 15), xlabel="Temperature (K)",
+         ylabel="Negative-curvature fraction (%)")
+ax_a.text(TC + 12, .65, r"$T_c$", fontsize=7)
+ax_a.legend(loc="upper left", frameon=False)
 
 # (b) Temperature-matched signed-frequency density. The nine fitted
 # temperatures are shown as discrete rows; no intermediate temperature is inferred.
@@ -166,7 +138,7 @@ cax = inset_axes(
     borderpad=0,
 )
 cbar = fig.colorbar(mesh, cax=cax)
-cbar.ax.set_title(r"$\kappa_\nu$", fontsize=8.2, pad=5)
+cbar.set_label(r"W m$^{-1}$ K$^{-1}$ THz$^{-1}$", fontsize=7.2)
 cbar.ax.tick_params(direction="in", length=3, width=0.6, labelsize=7)
 
 # (c) Sector-integrated projected heat current.

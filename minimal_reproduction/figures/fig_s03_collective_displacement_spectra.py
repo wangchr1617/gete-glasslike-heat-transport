@@ -12,7 +12,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from _figure_style import output_path, save_figure
+from _figure_style import ROOT, output_path, save_figure
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -21,7 +21,6 @@ from _figure_style import (apply_style, temperature_color, TEMPERATURE_CMAP,
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent.parent
 DATA = ROOT / "05_supplemental" / "q_displacement_spectra"
 GROUPS = {
     "native_550": (3, "550 K", temperature_color(550), "-"),

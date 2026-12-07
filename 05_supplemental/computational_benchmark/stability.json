@@ -1,0 +1,94 @@
+{
+  "accepted": true,
+  "nvt_last_5ps_mean_K": 584.7932631938102,
+  "nvt_half_mean_change_K": 0.1129987223595208,
+  "nve_max_abs_delta_eV_per_atom": 9.446181744957964e-08,
+  "pressure_bar_range": [
+    -22259.975896126,
+    2952.8485133377
+  ],
+  "initial_temperature_K": 585.0,
+  "initial_max_force_eV_angstrom": 0.065699974332554,
+  "nearest_by_step": {
+    "0": {
+      "minimum_angstrom": 3.0380686706712856,
+      "median_angstrom": 3.038068682945085,
+      "fraction_2p3_to_3p6_angstrom": 1.0
+    },
+    "1000": {
+      "minimum_angstrom": 2.481227202230791,
+      "median_angstrom": 2.787118419947833,
+      "fraction_2p3_to_3p6_angstrom": 1.0
+    },
+    "2000": {
+      "minimum_angstrom": 2.4581407721678232,
+      "median_angstrom": 2.784615948651039,
+      "fraction_2p3_to_3p6_angstrom": 1.0
+    },
+    "3000": {
+      "minimum_angstrom": 2.4834971241214028,
+      "median_angstrom": 2.7829925559399125,
+      "fraction_2p3_to_3p6_angstrom": 1.0
+    },
+    "4000": {
+      "minimum_angstrom": 2.4792574878653064,
+      "median_angstrom": 2.781907629047128,
+      "fraction_2p3_to_3p6_angstrom": 1.0
+    },
+    "5000": {
+      "minimum_angstrom": 2.4977131261829126,
+      "median_angstrom": 2.781352672694607,
+      "fraction_2p3_to_3p6_angstrom": 1.0
+    },
+    "6000": {
+      "minimum_angstrom": 2.4607452991664753,
+      "median_angstrom": 2.7837023510141417,
+      "fraction_2p3_to_3p6_angstrom": 1.0
+    },
+    "7000": {
+      "minimum_angstrom": 2.5057864060754196,
+      "median_angstrom": 2.7833490308588305,
+      "fraction_2p3_to_3p6_angstrom": 1.0
+    },
+    "8000": {
+      "minimum_angstrom": 2.506690698123927,
+      "median_angstrom": 2.782860005886172,
+      "fraction_2p3_to_3p6_angstrom": 1.0
+    },
+    "9000": {
+      "minimum_angstrom": 2.465900729375037,
+      "median_angstrom": 2.782098861896748,
+      "fraction_2p3_to_3p6_angstrom": 1.0
+    },
+    "10000": {
+      "minimum_angstrom": 2.439429378081179,
+      "median_angstrom": 2.7841642566180678,
+      "fraction_2p3_to_3p6_angstrom": 1.0
+    },
+    "11000": {
+      "minimum_angstrom": 2.465882877395141,
+      "median_angstrom": 2.7816193585852265,
+      "fraction_2p3_to_3p6_angstrom": 1.0
+    },
+    "12000": {
+      "minimum_angstrom": 2.4744528608727783,
+      "median_angstrom": 2.782643819802578,
+      "fraction_2p3_to_3p6_angstrom": 1.0
+    },
+    "13000": {
+      "minimum_angstrom": 2.441084462410726,
+      "median_angstrom": 2.7819928170537107,
+      "fraction_2p3_to_3p6_angstrom": 1.0
+    },
+    "14000": {
+      "minimum_angstrom": 2.446157706350839,
+      "median_angstrom": 2.782488621587497,
+      "fraction_2p3_to_3p6_angstrom": 1.0
+    },
+    "15000": {
+      "minimum_angstrom": 2.4839558985784365,
+      "median_angstrom": 2.7830667483012617,
+      "fraction_2p3_to_3p6_angstrom": 1.0
+    }
+  }
+}

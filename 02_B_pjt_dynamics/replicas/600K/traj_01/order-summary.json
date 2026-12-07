@@ -1,0 +1,33 @@
+{
+  "temperature_K": 600,
+  "replica": 1,
+  "seed": 16001,
+  "atoms": 23040,
+  "ge_sites": 11520,
+  "frames": 5000,
+  "dt_ps": 0.02,
+  "production_ps": 100.0,
+  "ensemble": "200 ps NVT + 100 ps NVE",
+  "potential_sha256": "53569024c686bc5796c761b596785e9e1fef7b14bf72cdff4073c0b37299bce0",
+  "model_sha256": "3d540755d11aa0d47ca49bc24a81c4870ca85fd6f41a5c0a9355ecf3edea945c",
+  "run_sha256": "627d54d2c82531c1005d20e0c712a0a32a2358ac99b461534beead75cf32c035",
+  "trajectory_size_bytes": 4196521580,
+  "max_initial_sixth_neighbour_A": 3.073458155860013,
+  "mean_nve_temperature_K": 600.2422333515999,
+  "half_nve_temperature_K": [
+    600.3002711916,
+    600.1841955116
+  ],
+  "nve_energy_span_eV_per_atom": 4.32942703909589e-08,
+  "nve_energy_half_drift_eV_per_atom": -5.389062529559396e-09,
+  "mean_local_pjt_A": 0.3463999213821446,
+  "mean_collective_order_ratio": 0.06662910141652084,
+  "half_order_ratio": [
+    0.06759733562651844,
+    0.06566086720652323
+  ],
+  "half_local_pjt_A": [
+    0.3464203674004071,
+    0.346379475363882
+  ]
+}

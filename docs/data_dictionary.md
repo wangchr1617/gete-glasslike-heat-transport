@@ -72,3 +72,15 @@ nonnegative frequencies; linewidth/lifetime plots also require positive gamma.
 The VACF envelope uses Hilbert magnitude clipped to `[1e-8,1]` before `log10`.
 Centroid tables use angular-frequency bands [3,6], [6,12], [12,20] ps⁻¹ and
 relative volumes 0.99, 1, 1.01.
+
+## Additional data / 补充数据
+
+| Location | Contents |
+| --- | --- |
+| Results B `native_pjt_7temp_*` | Seven-temperature replica means, sample SEM, and native-cell trajectories |
+| Results B added `order_timeseries.csv` | Time (ps), site-mean Ge PJT amplitude (Å), and collective/local order ratio |
+| `directional_heat_current/` | Polar-axis minus the average basal-plane conductivity in W m⁻¹ K⁻¹ with 30–50 ps cutoff comparisons |
+| Results D `signed_frequency_counts.csv` | Effective-basis dimension, counts, and fractional weights |
+| `negative_curvature_reprojection/` | Matched trajectory, static coordinate/metric and folded-wave-vector projection summaries |
+| `computational_benchmark/` | GPU wall seconds, integration steps, CPU block seconds and throughput in ns/day |
+| `structure_models/` | Structural snapshots in Å and local-displacement or eigenmode vectors |

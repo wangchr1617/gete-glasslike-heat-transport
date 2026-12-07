@@ -11,7 +11,7 @@ python minimal_reproduction/rebuild_tables.py
 python minimal_reproduction/reproduce_figures.py
 ```
 
-Use `--only 3 S3 S6` to select figures, `--formats png pdf svg` for additional
+Use `--only 3 S4 S6` to select figures, `--formats png pdf svg` for additional
 exports, or `--output-dir minimal_reproduction/outputs/recheck` for a new output
 root. These options apply to `reproduce_figures.py`. Dependency snapshots are
 in `requirements-locked.txt` and `requirements-linewidths-locked.txt`.
@@ -83,3 +83,32 @@ Additional utilities for cell construction and VACF centroids are in
 `force_constants/` and `postprocess/`.
 
 See [data definitions](data_dictionary.md) and [archive notes](provenance.md).
+
+## Additional workflows / 其他复现流程
+
+`prepare_case.py --case B/570K/traj_01` uses the existing 570 K transport
+model. The same layout covers 580, 590 and 600 K. The table command rebuilds
+the seven-temperature order statistics and verifies the signed-frequency
+counts. Results for S2 and S5 include the archived directional estimates
+and benchmark timings.
+
+Fig. S2 uses the rhombohedral cell and slab in `structure_models/`. Fig. S5
+uses the two 432-atom metric cells and corresponding Ge vectors. Fig. S9(a)
+uses the 686-atom signed mode. Import the matching structure and vector
+files into OVITO and display the unit cell and displacement vectors. S9(b)
+is the archived negative-frequency spectrum in the reference PNG.
+
+Generate the LAMMPS cell from the existing 585 K model:
+
+```sh
+python 05_supplemental/computational_benchmark/prepare_box.py
+```
+
+The output is `minimal_reproduction/outputs/computational_benchmark/model.data`.
+The printed hashes and cell metadata can be compared with `box.json`. To
+build the GPL-2.0-or-later plugin on Linux, set `LAMMPS_PREFIX` and
+`LAMMPS_HEADERS` for a matching MPI-enabled LAMMPS 2 Aug 2023 build, and
+run the archived `build_plugin.sh`. Before invoking the LAMMPS input,
+load the generated plugin and copy the `in.*` templates into the output
+case directory so `in.common` can read the generated model. The timing run
+uses 1 fs NVT steps with the external field and trajectory output disabled.

@@ -6,7 +6,7 @@ versus correlation time and temperature. All stored values are finite; nearest
 cell rendering is used so the non-uniform temperature grid is not visually
 interpolated into apparent blank or mismatched pixels.
 """
-from _figure_style import output_path, save_figure
+from _figure_style import ROOT, output_path, save_figure
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -19,7 +19,7 @@ from scipy.signal import hilbert
 
 # === Paths ===
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-PROJECT_ROOT = os.path.dirname(os.path.dirname(SCRIPT_DIR))
+PROJECT_ROOT = ROOT
 VACF_DIR = os.path.join(PROJECT_ROOT, '05_supplemental', 'S2_vacf')
 OUTPUT = str(output_path('fig_s05_vacf_decay.png'))
 

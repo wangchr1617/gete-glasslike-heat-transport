@@ -1,0 +1,26 @@
+{
+  "gpumd": "5.2",
+  "gpus": "2 x RTX 4090",
+  "atoms": 23040,
+  "temperature_K": 585,
+  "runs": [
+    {
+      "steps": 100000,
+      "timestep_fs": 1,
+      "loop_seconds": 970.608,
+      "ns_day": 8.901636912121063,
+      "direction": "parallel",
+      "production_steps": 10000000,
+      "production_wall_seconds": 93071
+    },
+    {
+      "steps": 100000,
+      "timestep_fs": 1,
+      "loop_seconds": 636.004,
+      "ns_day": 13.58482022125647,
+      "direction": "transverse",
+      "production_steps": 10000000,
+      "production_wall_seconds": 63980.1
+    }
+  ]
+}

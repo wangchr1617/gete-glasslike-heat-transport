@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from common import ROOT,ALL_TEMPERATURES,output_dir,write_csv
+from common import ROOT,ALL_TEMPERATURES,output_dir,write_csv,trapezoid
 
 def rebuild(destination):
     rows=[]
@@ -16,10 +16,10 @@ def rebuild(destination):
                 raw=np.loadtxt(file,ndmin=2)
                 omega=raw[:,0];density=raw[:,1:4].mean(axis=1)
                 use=(omega>=lower)&(omega<=upper)
-                weight=np.trapezoid(density[use],omega[use])
+                weight=trapezoid(density[use],omega[use])
                 if not np.isfinite(weight) or weight<=1e-10:
                     raise ValueError(f'Insufficient centroid weight: {file}, {lower}--{upper}')
-                centroids.append(float(np.trapezoid(omega[use]*density[use],omega[use])/weight))
+                centroids.append(float(trapezoid(omega[use]*density[use],omega[use])/weight))
             gamma=-float(np.polyfit(np.log([0.99,1,1.01]),np.log(centroids),1)[0])
             rows.append(dict(temperature_K=temperature,band_lower_omega_ps_inv=lower,
                              band_upper_omega_ps_inv=upper,band_lower_frequency_THz=lower/(2*np.pi),

@@ -1,0 +1,15 @@
+include in.common
+variable fmag atom sqrt(fx*fx+fy*fy+fz*fz)
+compute maxf all reduce max v_fmag
+thermo 100
+thermo_style custom step atoms temp pe etotal press c_maxf
+thermo_modify lost error flush yes format float %.14g
+dump check all custom 1000 stability.dump id type xs ys zs
+dump_modify check sort id format float %.12g
+run 0
+
+fix bath all nvt temp 585.0 585.0 0.1 tchain 4
+run 10000
+unfix bath
+fix coast all nve
+run 5000

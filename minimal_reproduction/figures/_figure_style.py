@@ -1,5 +1,8 @@
 """Shared PRB figure settings and output paths."""
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from common import ROOT
 import os
 import matplotlib as mpl
 from matplotlib.colors import LinearSegmentedColormap, Normalize
@@ -47,7 +50,7 @@ def participation_cmap():
 
 
 def output_path(name):
-    root = Path(__file__).resolve().parents[2]
+    root = ROOT
     default = root / 'minimal_reproduction' / 'outputs' / 'figures'
     path = Path(os.environ.get('GETE_FIGURE_OUTPUT', str(default))).resolve()
     allowed = root / 'minimal_reproduction' / 'outputs'

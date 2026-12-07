@@ -1,0 +1,141 @@
+{
+  "thresholds_THz": [
+    0.01,
+    0.1,
+    0.2,
+    0.4,
+    0.6,
+    1.0
+  ],
+  "nep_sha256": "53569024c686bc5796c761b596785e9e1fef7b14bf72cdff4073c0b37299bce0",
+  "cells": {
+    "cell-550-internal-550": {
+      "reference_force_rms": 0.11226764059311171,
+      "steps": {
+        "0.005": {
+          "max_asymmetry_eV_A2": 4.33639846308953e-05,
+          "translation_coupling_eV_amu_A2": 3.144561637690673e-07,
+          "most_negative_THz": -2.1656597579611687,
+          "rank": [
+            109,
+            109,
+            109,
+            103,
+            85,
+            37
+          ]
+        },
+        "0.01": {
+          "max_asymmetry_eV_A2": 0.0001734687069446239,
+          "translation_coupling_eV_amu_A2": 1.2573317795669289e-06,
+          "most_negative_THz": -2.1655585291255512,
+          "rank": [
+            109,
+            109,
+            109,
+            103,
+            85,
+            37
+          ]
+        }
+      },
+      "overlap_h_below_minus_0p2": 108.99999802013092
+    },
+    "cell-550-internal-585": {
+      "reference_force_rms": 0.038364366222371576,
+      "steps": {
+        "0.005": {
+          "max_asymmetry_eV_A2": 4.047954521441133e-05,
+          "translation_coupling_eV_amu_A2": 4.513795278586013e-07,
+          "most_negative_THz": -2.706519864709236,
+          "rank": [
+            229,
+            217,
+            211,
+            193,
+            193,
+            121
+          ]
+        },
+        "0.01": {
+          "max_asymmetry_eV_A2": 0.00016193209996621938,
+          "translation_coupling_eV_amu_A2": 1.8046316488498399e-06,
+          "most_negative_THz": -2.706340275284291,
+          "rank": [
+            229,
+            217,
+            211,
+            193,
+            193,
+            121
+          ]
+        }
+      },
+      "overlap_h_below_minus_0p2": 210.99999869715884
+    },
+    "cell-585-internal-550": {
+      "reference_force_rms": 0.10162130049792384,
+      "steps": {
+        "0.005": {
+          "max_asymmetry_eV_A2": 4.250816832626625e-05,
+          "translation_coupling_eV_amu_A2": 3.173962936361476e-07,
+          "most_negative_THz": -2.2437893425506736,
+          "rank": [
+            109,
+            109,
+            109,
+            109,
+            91,
+            43
+          ]
+        },
+        "0.01": {
+          "max_asymmetry_eV_A2": 0.00017004577011342503,
+          "translation_coupling_eV_amu_A2": 1.269091463557011e-06,
+          "most_negative_THz": -2.2436867601191137,
+          "rank": [
+            109,
+            109,
+            109,
+            109,
+            91,
+            43
+          ]
+        }
+      },
+      "overlap_h_below_minus_0p2": 108.99999822789766
+    },
+    "cell-585-internal-585": {
+      "reference_force_rms": 0.03513762043203522,
+      "steps": {
+        "0.005": {
+          "max_asymmetry_eV_A2": 3.970788158870475e-05,
+          "translation_coupling_eV_amu_A2": 4.518925144410233e-07,
+          "most_negative_THz": -2.607861152289614,
+          "rank": [
+            217,
+            217,
+            217,
+            193,
+            193,
+            121
+          ]
+        },
+        "0.01": {
+          "max_asymmetry_eV_A2": 0.0001588458164811929,
+          "translation_coupling_eV_amu_A2": 1.8066865100236638e-06,
+          "most_negative_THz": -2.6077837315783685,
+          "rank": [
+            217,
+            217,
+            217,
+            193,
+            193,
+            121
+          ]
+        }
+      },
+      "overlap_h_below_minus_0p2": 216.99999864571123
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "cutoff_THz": 0.2,
+  "archive_vs_static_at_each_endpoint": {
+    "550": {
+      "dimensions": [
+        6,
+        109
+      ],
+      "projection_trace": 3.6503772420814495e-09,
+      "fraction_of_each_subspace": [
+        6.083962070135749e-10,
+        3.348969946863715e-11
+      ],
+      "normalized_by_smaller_rank": 6.083962070135749e-10,
+      "maximum_principal_angle_deg": 89.99900039002672
+    },
+    "585": {
+      "dimensions": [
+        157,
+        217
+      ],
+      "projection_trace": 121.92632523937286,
+      "fraction_of_each_subspace": [
+        0.7766007977030118,
+        0.5618724665408887
+      ],
+      "normalized_by_smaller_rank": 0.7766007977030118,
+      "maximum_principal_angle_deg": 37.711923244295356
+    }
+  },
+  "each_cell_vs_static_585_endpoint": {
+    "cell-550-internal-550": {
+      "dimensions": [
+        109,
+        217
+      ],
+      "projection_trace": 106.55827895590366,
+      "fraction_of_each_subspace": [
+        0.9775988895037033,
+        0.4910519767553164
+      ],
+      "normalized_by_smaller_rank": 0.9775988895037033,
+      "maximum_principal_angle_deg": 17.756967216109643
+    },
+    "cell-550-internal-585": {
+      "dimensions": [
+        211,
+        217
+      ],
+      "projection_trace": 210.67878748350344,
+      "fraction_of_each_subspace": [
+        0.9984776657985945,
+        0.9708699884032417
+      ],
+      "normalized_by_smaller_rank": 0.9984776657985945,
+      "maximum_principal_angle_deg": 3.7396404488189194
+    },
+    "cell-585-internal-550": {
+      "dimensions": [
+        109,
+        217
+      ],
+      "projection_trace": 106.86101735137898,
+      "fraction_of_each_subspace": [
+        0.9803763059759539,
+        0.49244708456856673
+      ],
+      "normalized_by_smaller_rank": 0.9803763059759539,
+      "maximum_principal_angle_deg": 16.47333291000169
+    },
+    "cell-585-internal-585": {
+      "dimensions": [
+        217,
+        217
+      ],
+      "projection_trace": 216.9999999999999,
+      "fraction_of_each_subspace": [
+        0.9999999999999994,
+        0.9999999999999994
+      ],
+      "normalized_by_smaller_rank": 0.9999999999999994,
+      "maximum_principal_angle_deg": 3.078324659199975e-06
+    }
+  }
+}

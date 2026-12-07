@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import os
 
-from _figure_style import output_path, save_figure
+from _figure_style import ROOT, output_path, save_figure
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -17,7 +17,7 @@ import seaborn as sns
 
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-PROJECT_ROOT = os.path.dirname(os.path.dirname(SCRIPT_DIR))
+PROJECT_ROOT = ROOT
 DATA = os.path.join(PROJECT_ROOT, "01_A_tensor_transport", "hnemd_tensor_source.csv")
 OUTPUT = str(output_path("fig_01_transport_anisotropy.png"))
 TC = 585.0

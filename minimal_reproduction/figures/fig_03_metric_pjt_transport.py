@@ -7,7 +7,7 @@ import csv
 import json
 from pathlib import Path
 
-from _figure_style import output_path, save_figure
+from _figure_style import ROOT, output_path, save_figure
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -18,7 +18,6 @@ import seaborn as sns
 
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent.parent
 HNEMD = ROOT / "03_C_fixed_metric"
 PJT = ROOT / "02_B_pjt_dynamics" / "replicas"
 OUTPUT = output_path("fig_03_metric_pjt_transport.png")
