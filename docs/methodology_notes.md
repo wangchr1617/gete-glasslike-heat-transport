@@ -10,10 +10,13 @@ fixed-metric table uses an earlier uncertainty convention. For native
 controls the sample-SEM correction factor is sqrt(10/9). Error bars in the
 reconstructed Fig. 3 therefore differ from those in the reference PNG.
 
-The [legacy tables](../data/legacy/) retain the HNEMD source estimates used
-by the plotting code, the source PJT summary and the earlier fixed-metric
-conductivity export. The corresponding sample-SEM table is in
-[fixed_metric](../data/fixed_metric/).
+Figures 1 and 4 read the [archived HNEMD source table](../data/legacy/hnemd_tensor_source.csv)
+to preserve the plotted values and error bars. The source errors use
+population normalization across ten blocks. Both plotting scripts apply
+sqrt(10/9) once before propagating the sample SEMs. The [HNEMD summary](../data/hnemd/tensor_transport.csv)
+already contains sample SEMs. The legacy directory also contains the source
+PJT summary and earlier fixed-metric export. The fixed-metric sample-SEM
+table is in [fixed_metric](../data/fixed_metric/).
 
 ## PJT and GKMA
 

@@ -23,7 +23,7 @@ analysis protocols are given in the manuscript and Supplemental Material.
 PJT summary errors use SEM across independent replicas. Single-trajectory
 `sem_` fields have a different sampling unit. Overlapping spectral windows
 are not independent replicas. Legacy HNEMD errors are identified in
-[archive notes](methodology_notes.md).
+[methodology notes](methodology_notes.md).
 
 ## GKMA arrays
 
@@ -77,10 +77,10 @@ relative volumes 0.99, 1, 1.01.
 
 | Location | Contents |
 | --- | --- |
-| Data PJT `native_pjt_7temp_*` | Seven-temperature replica means, sample SEM, and native-cell trajectories |
-| Data PJT `order_timeseries.csv` | Time (ps), site-mean Ge PJT amplitude (Å), and collective/local order ratio |
+| `data/pjt/native_pjt_7temp_*` | Seven-temperature replica means, sample SEM, and native-cell trajectories |
+| `data/pjt/replicas/<T>K/traj_XX/order_timeseries.csv` | Time (ps), site-mean Ge PJT amplitude (Å), and collective/local order ratio |
 | `data/directional_gk/` | Polar-axis minus the average basal-plane conductivity in W m⁻¹ K⁻¹ with 30–50 ps cutoff comparisons |
-| Results D `signed_frequency_counts.csv` | Effective-basis dimension, counts, and fractional weights |
+| `data/gkma/signed_frequency_counts.csv` | Effective-basis dimension, counts, and fractional weights |
 | `data/reprojection/` | Matched trajectory, static coordinate/metric and folded-wave-vector projection summaries |
 | `data/benchmark/` | GPU wall seconds, integration steps, CPU block seconds and throughput in ns/day |
 | `data/structures/` | Structural snapshots in Å and local-displacement or eigenmode vectors |

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fig. S2: GKMA running-integral convergence."""
+"""Fig. S3: GKMA running-integral convergence."""
 
 from __future__ import annotations
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-fig_s04_phonon_participation.py
+Fig. S11: Effective phonon dispersion and participation.
 Phonon band structure coloured by participation ratio PPR — 9 temperatures.
 PPR = 1: equal Ge/Te species weights; PPR = 0.5: one-species weight.
 This two-species measure does not classify propagation or spatial localization.

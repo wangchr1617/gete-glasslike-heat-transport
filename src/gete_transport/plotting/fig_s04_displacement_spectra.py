@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fig. S3: transverse relative-displacement spectra at reciprocal-supercell q=(1,0,0).
+"""Fig. S4: transverse relative-displacement spectra at reciprocal-supercell q=(1,0,0).
 
 Curves and SEM use all 18 independent trajectories, grouped as 3/6/3/3/3.
 Power in b and c is summed within each replica before estimating SEM.

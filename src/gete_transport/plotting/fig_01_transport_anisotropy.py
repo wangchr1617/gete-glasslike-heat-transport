@@ -22,6 +22,8 @@ from gete_transport.plotting.style import (
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = ROOT
+# Use the historical source to reproduce the figure. Block errors are converted
+# to sample SEM below. The rebuilt HNEMD table already applies that correction.
 DATA = os.path.join(PROJECT_ROOT, "data", "legacy", "hnemd_tensor_source.csv")
 OUTPUT = str(output_path("fig_01_transport_anisotropy.png"))
 TC = 585.0

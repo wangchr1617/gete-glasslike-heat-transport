@@ -1,4 +1,4 @@
-"""Rebuild the three effective-frequency centroid volume derivatives in SM S2."""
+"""Rebuild volume derivatives of the VACF spectral centroids in three frequency bands."""
 
 import argparse
 from pathlib import Path

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fig. S6: effective-mode group velocities, half-linewidths, and lifetimes.
+"""Fig. S10: effective-mode group velocities, half-linewidths, and lifetimes.
 
 The phono3py HDF5 gamma values are half-linewidths in ordinary-frequency THz.
 Lifetime in ps is 1/(4*pi*gamma), including the conversion to angular frequency.
@@ -17,7 +17,6 @@ import phonopy
 from phonopy.interface.vasp import read_vasp
 
 from gete_transport.paths import ROOT
-from gete_transport.plotting.style import output_path, save_figure
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -27,6 +26,8 @@ from gete_transport.plotting.style import (
     TEMPERATURE_CMAP,
     TEMPERATURE_NORM,
     apply_style,
+    output_path,
+    save_figure,
 )
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))

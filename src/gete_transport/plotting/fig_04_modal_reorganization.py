@@ -28,6 +28,8 @@ from gete_transport.plotting.style import (
 HERE = Path(__file__).resolve().parent
 GKMA = ROOT / "data/gkma" / "processed"
 WTE_RTA = ROOT / "data" / "force_constants"
+# Use the historical source to reproduce the figure. Block errors are converted
+# to sample SEM below. The rebuilt HNEMD table already applies that correction.
 HNEMD_CSV = ROOT / "data/legacy/hnemd_tensor_source.csv"
 OUTPUT = output_path("fig_04_modal_reorganization")
 TEMPERATURES = np.array([300, 400, 500, 550, 585, 600, 650, 700, 800])

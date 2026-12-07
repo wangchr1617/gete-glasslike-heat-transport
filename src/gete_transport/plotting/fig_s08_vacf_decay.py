@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-fig_s05_vacf_decay.py
+Fig. S8: Velocity autocorrelation decay.
 2D heatmap of the logarithm of the normalized VACF envelope, log10|C(t,T)|,
 versus correlation time and temperature. All stored values are finite; nearest
 cell rendering is used so the non-uniform temperature grid is not visually

@@ -2,9 +2,11 @@
 
 import csv
 import json
+import os
 import re
 import subprocess
 import sys
+from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 import numpy as np
@@ -130,10 +132,34 @@ def test_benchmark_cell(tmp_path):
     assert measured["species"] == expected["species"]
 
 
+def test_plot_signed_frequencies(tmp_path):
+    run_cli("figures", "--only", "S6", "--output-dir", tmp_path)
+    figures = tmp_path / "figures"
+    assert {path.name for path in figures.iterdir()} == {"fig_s06_signed_frequencies.png"}
+    image = (figures / "fig_s06_signed_frequencies.png").read_bytes()
+    assert image.startswith(b"\x89PNG\r\n\x1a\n") and len(image) > 64
+
+
+def public_markdown():
+    generated = {"outputs", "build", "dist", "__pycache__", "venv"}
+    for directory, children, filenames in os.walk(ROOT):
+        children[:] = [
+            name for name in children if not name.startswith(".") and name not in generated
+        ]
+        for name in filenames:
+            if name.endswith(".md"):
+                yield Path(directory) / name
+
+
 def test_public_documentation():
-    for path in [ROOT / "README.md", *(ROOT / "docs").glob("*.md")]:
+    stale = re.compile(
+        r"(?:0[1-5]_(?:[A-D]_\w+|supplemental)|S[1-5]_(?:hnemd_convergence|vacf|"
+        r"effective_modes|gkma_convergence|figures)|minimal_" + r"reproduction)/"
+    )
+    for path in public_markdown():
         text = path.read_text()
-        assert not re.search(r"[\u3400-\u9fff]", text)
+        assert not re.search(r"[\u3400-\u9fff]", text), path.relative_to(ROOT)
+        assert not (match := stale.search(text)), (path.relative_to(ROOT), match[0])
         for link in re.findall(r"\]\(([^ )]+)\)", text):
             parsed = urlsplit(link)
             if not parsed.scheme and not parsed.netloc and parsed.path:
