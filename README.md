@@ -3,14 +3,14 @@
 This repository accompanies *Collapse of Heat Transport Anisotropy and Collective
 Orientational Decorrelation in GeTe*. It contains GeTe simulation inputs,
 archived transport and structure data, reference figures, and Python workflows
-for reconstructing the tables and plots.
+for reconstructing the tables and plots in the first revision of PRB BX15432.
 
 ## Layout
 
 | Directory | Contents |
 | --- | --- |
 | [data](data/) | Numerical data, force constants, structure models, and benchmark records |
-| [simulations](simulations/) | GPUMD inputs, NEP potential, and the LAMMPS benchmark plugin |
+| [simulations](simulations/) | GPUMD inputs, NEP potential, [VASP and LOBSTER inputs](simulations/vasp_pbe_check/README.md) and the LAMMPS benchmark plugin |
 | [figures](figures/) | Reference PNGs, numbered to match the manuscript |
 | [src/gete_transport](src/gete_transport/) | Table, plotting, simulation preparation, and postprocessing modules |
 | [requirements](requirements/) | Pinned analysis and optional calculation environments |
@@ -18,7 +18,8 @@ for reconstructing the tables and plots.
 
 ## Manuscript figure and table index
 
-Run `gete-reproduce-figures --only LABEL` for each listed Matplotlib figure.
+The [17 reference PNGs](figures/) use the final numbering and 600 dpi.
+Run `gete-reproduce-figures --only LABEL` for any of the 14 Matplotlib figures.
 The `gete-rebuild-tables` command collects the numerical tables under
 `outputs/tables/`. OVITO inputs and rendering details are described in the
 [reproduction guide](docs/reproduction.md#ovito-structure-panels).
@@ -38,13 +39,16 @@ The `gete-rebuild-tables` command collects the numerical tables under
 | Fig. S7 | [Paired and folded-wave-vector projections](data/reprojection/), `--only S7` |
 | Fig. S8 | [VACF envelopes](data/vacf/), `--only S8` |
 | Fig. S9 | [Finite-wave-vector mode](data/structures/) and [projected spectrum](data/gkma/), OVITO and archived composite |
-| Fig. S10 | [Group velocities, half-linewidths and lifetimes](data/force_constants/), `--only S10` |
-| Fig. S11 | [Effective phonon dispersions](data/force_constants/), `--only S11` |
-| Table S1 | [Directional HNEMD conductivities](data/hnemd/tensor_transport.csv), `tensor_transport.csv` |
-| Table S2 | [Directional GK and GKMA](data/directional_gk/), `table_s2_directional_gk.json` |
-| Table S3 | [Negative-curvature counts](data/gkma/signed_frequency_counts.csv), `table_s3_signed_frequency_counts.csv` |
-| Table S4 | [GKMA sector conductivities](data/gkma/modal_summary.csv), `modal_summary.csv` |
-| Table S5 | [Production timings and throughput](data/benchmark/), `table_s5_benchmark.json` |
+| Fig. S10 | [Static NEP pair substitutions and cutoff scan](data/static_pair_decomp/), `--only S10` |
+| Fig. S11 | [PBE stiffness, commensurate modes and electronic response](data/pbe_dft_check/), [inputs](simulations/vasp_pbe_check/), `--only S11` |
+| Fig. S12 | [Group velocities, half-linewidths and lifetimes](data/force_constants/), `--only S12` |
+| Fig. S13 | [Effective phonon dispersions and two-species participation](data/force_constants/), `--only S13` |
+| Table S1 | [HNEMD tensor conductivities](data/hnemd/tensor_transport.csv), `table_s1_tensor_transport.csv` |
+| Table S2 | [Production timings and throughput](data/benchmark/), `table_s2_benchmark.json` |
+| Table S3 | [Nine-temperature GKMA sectors](data/gkma/modal_summary.csv), `table_s3_modal_summary.csv` |
+| Table S4 | [Directional GK and GKMA](data/directional_gk/), `table_s4_directional_gk.json` |
+| Table S5 | [Signed-frequency counts](data/gkma/signed_frequency_counts.csv), `table_s5_signed_frequency_counts.csv` |
+| Table S6 | [NEP](data/static_pair_decomp/) and [PBE](data/pbe_dft_check/) at fixed 550 K metric, `table_s6_nep_pbe_response.json` |
 
 ## Quick start
 
@@ -55,7 +59,12 @@ python -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements/core.txt
 python -m pip install -e '.[dev]'
-make tables figures test
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export VECLIB_MAXIMUM_THREADS=1 RAYON_NUM_THREADS=1
+make tables
+make figures
+make test
+make lint
 ```
 
 Read the [reproduction guide](docs/reproduction.md), [data dictionary](docs/data_dictionary.md)

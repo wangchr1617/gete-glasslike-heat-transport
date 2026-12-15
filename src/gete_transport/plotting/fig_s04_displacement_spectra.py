@@ -15,6 +15,7 @@ from pathlib import Path
 import matplotlib
 
 from gete_transport.paths import ROOT
+from gete_transport.plotting import style as ms
 from gete_transport.plotting.style import output_path, save_figure
 
 matplotlib.use("Agg")
@@ -23,17 +24,44 @@ import numpy as np
 
 from gete_transport.plotting.style import (
     apply_style,
-    temperature_color,
 )
 
 HERE = Path(__file__).resolve().parent
 DATA = ROOT / "data" / "displacement_spectra"
+# The reference PNG embeds the original script description, including its
+# historical version notes. Keep this metadata separate from the CLI help.
+PNG_DESCRIPTION = """Supplementary Fig. S4: low-frequency relative-displacement fluctuations.
+
+Run this file from any working directory; requires numpy and matplotlib
+(verified with numpy 1.26.4 and matplotlib 3.8.4).
+Only PNG is exported (600 dpi). Source files are never modified.
+
+Figure contract / suggested caption
+----------------------------------
+Low-frequency transverse relative-displacement spectra at the smallest nonzero
+wavevector along the supercell a direction. (a) Native metrics at 550, 585 and
+650 K. (b) Native, cubic and rhombohedral metrics at 585 K. Lines and bands show
+the independent-trajectory mean and SEM of the 20 ps Welch spectra. The same
+native 585 K trajectories are used in both comparisons; n denotes independent
+trajectories, not overlapping spectral windows.
+
+Definition: A_s(q,t) = sum_j u_j(t) exp(-i q.R_j)/sqrt(N_s), for species s;
+A_rel = (A_Ge - A_Te)/sqrt(2). The plotted spectrum is S_rel,b + S_rel,c,
+with b and c transverse to q. These are coherent displacement projections,
+not mass-weighted phonon eigenmode, velocity-SED or heat-current spectra.
+q has reciprocal-SUPERCELL indices (1,0,0); its magnitude changes with metric.
+The source analysis uses unwrapped displacements with mass-weighted center-of-
+mass drift removed, Hann windows, 50% overlap, and segment mean subtraction.
+The PSD folds positive/negative frequencies of the complex amplitude.
+
+"""
+
 GROUPS = {
-    "native_550": (3, "550 K", temperature_color(550), "-"),
-    "native_585": (6, "585 K", temperature_color(585), "--"),
-    "native_650": (3, "650 K", temperature_color(650), "-."),
-    "cubic_585": (3, "Cubic", "#6094C3", "-."),
-    "rhombo_585": (3, "Rhombohedral", "#33539E", "-"),
+    "native_550": (3, "550 K", ms.DEEP_BLUE, "-"),
+    "native_585": (6, "585 K", ms.LAVENDER, "--"),
+    "native_650": (3, "650 K", ms.ROSE, "-."),
+    "cubic_585": (3, "Cubic", ms.ROSE, "-."),
+    "rhombo_585": (3, "Rhombohedral", ms.DEEP_BLUE, "-"),
 }
 COMPARISONS = (
     ("native_550", "native_585", "native_650"),
@@ -140,7 +168,7 @@ def make_figure(source, output):
         output,
         dpi=600,
         facecolor="white",
-        metadata={"Description": __doc__, "Software": "Matplotlib"},
+        metadata={"Description": PNG_DESCRIPTION, "Software": "Matplotlib"},
     )
     plt.close(fig)
     print(f"Saved {output.name}: 600 dpi PNG; all 18 trajectories used.")

@@ -17,7 +17,6 @@ import os
 
 import matplotlib.pyplot as plt
 import numpy as np
-import seaborn as sns
 from scipy.signal import hilbert
 
 from gete_transport.plotting.style import (
@@ -37,19 +36,6 @@ TC = 585.0
 TEMPS = [300, 400, 500, 550, 560, 570, 580, 585, 590, 600, 610, 620, 630, 640, 650, 700, 800]
 N_T = len(TEMPS)
 
-# === Color palette ===
-C = {
-    "navy": "#6FA8C9",
-    "sky": "#A9CFE5",
-    "lavender": "#B5A2D4",
-    "pink": "#E8B5C8",
-    "mauve": "#9F91C7",
-    "grey": "#78838F",
-}
-
-# === Styling ===
-sns.set_style("ticks")
-sns.set_context("paper", font_scale=1.1)
 apply_style()
 
 # === Load MVAC for all temperatures ===
@@ -83,7 +69,7 @@ decay_plot = envelope_grid[:, time_mask]
 
 # === Plot ===
 fig = plt.figure(figsize=SINGLE_PANEL_SIZE)
-ax = fig.add_axes([0.17, 0.20, 0.66, 0.74])
+ax = fig.add_axes([0.17, 0.20, 0.62, 0.74])
 
 im = ax.pcolormesh(
     t_plot,
@@ -96,7 +82,7 @@ im = ax.pcolormesh(
     rasterized=True,
 )
 
-cax = fig.add_axes([0.855, 0.24, 0.025, 0.66])
+cax = fig.add_axes([0.812, 0.24, 0.025, 0.66])
 cb = fig.colorbar(im, cax=cax)
 cb.set_label(r"$\log_{10}|C(t,T)|$", fontsize=8)
 cb.set_ticks([-5, -4, -3, -2, -1, 0])

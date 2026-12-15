@@ -8,13 +8,13 @@ import os
 import matplotlib
 
 from gete_transport.paths import ROOT
+from gete_transport.plotting import style as ms
 from gete_transport.plotting.style import output_path, save_figure
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import seaborn as sns
 
 from gete_transport.plotting.style import (
     apply_style,
@@ -27,17 +27,8 @@ PROJECT_ROOT = ROOT
 DATA = os.path.join(PROJECT_ROOT, "data", "legacy", "hnemd_tensor_source.csv")
 OUTPUT = str(output_path("fig_01_transport_anisotropy.png"))
 TC = 585.0
-COLORS = {
-    "navy": "#33539E",
-    "sky": "#6094C3",
-    "lavender": "#8877B1",
-    "pink": "#E9B7D4",
-    "mauve": "#A45280",
-    "grey": "#999999",
-}
 
-sns.set_style("ticks")
-sns.set_context("paper", font_scale=1.15)
+
 apply_style()
 
 frame = pd.read_csv(DATA).sort_values("T").reset_index(drop=True)
@@ -61,14 +52,14 @@ fig, axes = plt.subplots(
     gridspec_kw={"width_ratios": [1, 1], "wspace": 0.27},
 )
 for ax in axes:
-    ax.axvspan(550, 600, color=COLORS["grey"], alpha=0.15, linewidth=0, zorder=0)
-    ax.axvline(TC, color=COLORS["grey"], linestyle="--", linewidth=1.0, alpha=0.7, zorder=0)
+    ax.axvspan(550, 600, color=ms.COOL_SLATE, alpha=0.15, linewidth=0, zorder=0)
+    ax.axvline(TC, color=ms.COOL_SLATE, linestyle="--", linewidth=1.0, alpha=0.7, zorder=0)
     ax.set_xlim(280, 820)
 
 series = (
-    (frame["kappa_perp"], perp_sem, "s", COLORS["navy"], r"$\kappa_\perp$"),
-    (frame["kappa_para"], para_sem, "o", COLORS["sky"], r"$\kappa_\parallel$"),
-    (trace, trace_sem, "D", COLORS["lavender"], r"$\kappa_{\mathrm{tr}}$"),
+    (frame["kappa_perp"], perp_sem, "s", ms.DEEP_BLUE, r"$\kappa_\perp$"),
+    (frame["kappa_para"], para_sem, "o", ms.LAVENDER, r"$\kappa_\parallel$"),
+    (trace, trace_sem, "D", ms.ROSE, r"$\kappa_{\mathrm{tr}}$"),
 )
 for values, errors, marker, color, label in series:
     axes[0].errorbar(
@@ -109,7 +100,7 @@ ratio_handle = axes[1].errorbar(
     yerr=ratio_sem,
     marker="o",
     linestyle="-",
-    color=COLORS["mauve"],
+    color=ms.DEEP_PLUM,
     linewidth=1.35,
     markersize=5,
     markerfacecolor="white",
@@ -121,7 +112,7 @@ ratio_handle = axes[1].errorbar(
     label=r"$\kappa_\parallel/\kappa_\perp$",
 )
 isotropic_handle = axes[1].axhline(
-    1.0, color=COLORS["grey"], linestyle="--", linewidth=1.0, alpha=0.7, label="Isotropic limit"
+    1.0, color=ms.COOL_SLATE, linestyle="--", linewidth=1.0, alpha=0.7, label="Isotropic limit"
 )
 axes[1].set_ylim(0.6, 1.2)
 axes[1].set_xlabel("Temperature (K)", fontsize=8.5, labelpad=6)
@@ -141,9 +132,9 @@ axes[1].legend(
 axes[1].annotate(
     r"$T_c$",
     xy=(TC, 1.2),
-    xytext=(4, -5),
+    xytext=(-6, -5),
     textcoords="offset points",
-    ha="left",
+    ha="right",
     va="top",
     fontsize=7.2,
     color="#62676E",

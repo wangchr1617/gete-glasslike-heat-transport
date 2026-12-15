@@ -1,0 +1,391 @@
+{
+  "input_nearest_neighbors_A": {
+    "cell-550-internal-550": [
+      2.970115353459541,
+      2.9701153589717033,
+      2.9701153612179865,
+      3.164210495678206,
+      3.1642104977867,
+      3.1642105029607417
+    ],
+    "cell-550-internal-585": [
+      3.0373761562916908,
+      3.0373761610870718,
+      3.0373761631592884,
+      3.091408587750703,
+      3.091408589786701,
+      3.091408594498267
+    ]
+  },
+  "accepted_vasp_cases": {
+    "elec": 16,
+    "q7": 32,
+    "fc3": 32
+  },
+  "vasp_case_input_hashes_verified": 80,
+  "q7_IFC_diagnostics": {
+    "cell-550-internal-550": {
+      "max_reciprocity_violation_eV_A2": 0.0042134999999991485,
+      "max_asr_or_symmetry_correction_eV_A2": 0.008856249999999316,
+      "max_displacement_fit_residual_eV_A2": 0.0,
+      "center_force_estimate_eV_A": [
+        [
+          -0.17537883845238098,
+          -0.10009771726190476,
+          -0.07132561392857144
+        ],
+        [
+          0.1753788380952381,
+          0.1000977175,
+          0.07132561452380952
+        ]
+      ]
+    },
+    "cell-550-internal-585": {
+      "max_reciprocity_violation_eV_A2": 0.0015605000000001867,
+      "max_asr_or_symmetry_correction_eV_A2": 0.0027863750000002574,
+      "max_displacement_fit_residual_eV_A2": 0.0,
+      "center_force_estimate_eV_A": [
+        [
+          -0.07460084321428571,
+          -0.04257849392857143,
+          -0.030391730000000002
+        ],
+        [
+          0.07460084273809524,
+          0.042578494404761906,
+          0.030391730595238097
+        ]
+      ]
+    }
+  },
+  "q7_commensurate_polar_invariance": {
+    "cell-550-internal-550": {
+      "bare_direct_vs_phonopy_meV_amu_A2": 1.3895515404163331e-14,
+      "commensurate_Gonze_change_meV_amu_A2": 3.8163916471489756e-14,
+      "commensurate_Wang_change_meV_amu_A2": 3.4801909269261227e-15
+    },
+    "cell-550-internal-585": {
+      "bare_direct_vs_phonopy_meV_amu_A2": 1.0408340855860843e-14,
+      "commensurate_Gonze_change_meV_amu_A2": 4.164669959924973e-14,
+      "commensurate_Wang_change_meV_amu_A2": 6.95569187751465e-15
+    }
+  },
+  "q7_sample_max_half_step_change_eV_A2": 0.023260499999999684,
+  "q7_axis0_half_step_frequency_shifts_THz": {
+    "cell-550-internal-550": [
+      -0.0010975510625653717,
+      0.010994516957333333
+    ],
+    "cell-550-internal-585": [
+      -0.00857920084592756,
+      -0.0001645595667651989
+    ]
+  },
+  "fc3_IFC_diagnostics_h0.01": {
+    "cell-550-internal-550": {
+      "max_reciprocity_violation_eV_A2": 0.0001518396912074671,
+      "max_asr_or_symmetry_correction_eV_A2": 0.0006865341633908173,
+      "max_displacement_fit_residual_eV_A2": 0.00020317544386316833,
+      "center_force_estimate_eV_A": [
+        [
+          -0.17812772212962963,
+          -0.10166666981481481,
+          -0.07158539601851852
+        ],
+        [
+          0.1781277219444444,
+          0.10166666986111111,
+          0.07158539657407406
+        ]
+      ]
+    },
+    "cell-550-internal-585": {
+      "max_reciprocity_violation_eV_A2": 0.00014634984464496903,
+      "max_asr_or_symmetry_correction_eV_A2": 0.00011837383600044049,
+      "max_displacement_fit_residual_eV_A2": 0.0002247752843829165,
+      "center_force_estimate_eV_A": [
+        [
+          -0.07605865648148148,
+          -0.04341059513888889,
+          -0.03056590152777778
+        ],
+        [
+          0.07605865648148148,
+          0.043410595231481476,
+          0.03056590208333334
+        ]
+      ]
+    }
+  },
+  "fc3_IFC_diagnostics_h0.005": {
+    "cell-550-internal-550": {
+      "max_reciprocity_violation_eV_A2": 0.00025880883651530073,
+      "max_asr_or_symmetry_correction_eV_A2": 0.0012880931506487059,
+      "max_displacement_fit_residual_eV_A2": 3.878609661800425e-05,
+      "center_force_estimate_eV_A": [
+        [
+          -0.17813423569444448,
+          -0.10167038912037037,
+          -0.07158625546296296
+        ],
+        [
+          0.17813423546296298,
+          0.10167038916666665,
+          0.07158625481481481
+        ]
+      ]
+    },
+    "cell-550-internal-585": {
+      "max_reciprocity_violation_eV_A2": 0.00018650406631230687,
+      "max_asr_or_symmetry_correction_eV_A2": 0.00016436501273076054,
+      "max_displacement_fit_residual_eV_A2": 0.0001593657475371657,
+      "center_force_estimate_eV_A": [
+        [
+          -0.07606131828703705,
+          -0.04341211444444445,
+          -0.03056645912037037
+        ],
+        [
+          0.07606131828703704,
+          0.04341211416666667,
+          0.03056645888888889
+        ]
+      ]
+    }
+  },
+  "fc3_decomposition_closure_h0.01_meV_amu_A2": 8.673617379884035e-15,
+  "fc3_decomposition_closure_h0.005_meV_amu_A2": 3.8163916471489756e-14,
+  "NEP_54_folding_h0.01": {
+    "branches": [
+      1,
+      2
+    ],
+    "full_curvature_meV_amu_A2": [
+      [
+        -3.4374588341440364,
+        0.004316407069623806
+      ],
+      [
+        -11.552486645634477,
+        -8.779746734197953
+      ]
+    ],
+    "folded_curvature_meV_amu_A2": [
+      [
+        -5.019185209692114,
+        -3.33418354425197
+      ],
+      [
+        -14.179473873620383,
+        -10.720973682312723
+      ]
+    ],
+    "endpoint_change_error_meV_amu_A2": [
+      -1.0452608524378284,
+      1.397273003206826
+    ]
+  },
+  "NEP_54_folding_h0.005": {
+    "branches": [
+      1,
+      2
+    ],
+    "full_curvature_meV_amu_A2": [
+      [
+        -3.4398310850475684,
+        0.00213181843185901
+      ],
+      [
+        -11.554896341862113,
+        -8.781846456859451
+      ]
+    ],
+    "folded_curvature_meV_amu_A2": [
+      [
+        -5.021810083926454,
+        -3.3359846958684307
+      ],
+      [
+        -14.181989060914303,
+        -10.723242562381557
+      ]
+    ],
+    "endpoint_change_error_meV_amu_A2": [
+      -1.0451137201733036,
+      1.3967204087781833
+    ]
+  },
+  "LOBSTER_comparison_mesh": 24,
+  "1NN_signed_changes_and_ratios": {
+    "h0.01_longitudinal": {
+      "short": -0.6427144938133554,
+      "long": 0.09226718440235257,
+      "short_to_long_ratio_abs": 6.965797189720768
+    },
+    "h0.01_transverse": {
+      "short": -0.11469676358022393,
+      "long": 0.04145871296035122,
+      "short_to_long_ratio_abs": 2.766529768782583
+    },
+    "h0.005_longitudinal": {
+      "short": -0.6427130163563273,
+      "long": 0.09228358777134049,
+      "short_to_long_ratio_abs": 6.964543012229176
+    },
+    "h0.005_transverse": {
+      "short": -0.11465830403726224,
+      "long": 0.041521366267698395,
+      "short_to_long_ratio_abs": 2.761428978469353
+    }
+  },
+  "electronic": {
+    "cell-550-internal-550": {
+      "compared_k_meshes": [
+        20,
+        24
+      ],
+      "selected_k": 24,
+      "max_force_mesh_change_eV_A": 0.0001849400000000223,
+      "max_born_mesh_change_e": 0.006262930000000111,
+      "max_epsilon_mesh_change": 0.20290003000000212,
+      "lobster_by_mesh": {
+        "16": {
+          "sp": {
+            "largest_total_spilling_pct": 7.69,
+            "largest_charge_spilling_pct": 1.79,
+            "max_grid_change_minus_ICOHP_eV": 0.0,
+            "max_grid_change_ICOBI": 0.0
+          }
+        },
+        "24": {
+          "sp": {
+            "largest_total_spilling_pct": 7.73,
+            "largest_charge_spilling_pct": 1.79,
+            "max_grid_change_minus_ICOHP_eV": 0.0,
+            "max_grid_change_ICOBI": 0.0
+          }
+        }
+      }
+    },
+    "cell-550-internal-585": {
+      "compared_k_meshes": [
+        20,
+        24
+      ],
+      "selected_k": 24,
+      "max_force_mesh_change_eV_A": 0.00019135999999998765,
+      "max_born_mesh_change_e": 0.013369029999999782,
+      "max_epsilon_mesh_change": 0.7865448500000056,
+      "lobster_by_mesh": {
+        "16": {
+          "sp": {
+            "largest_total_spilling_pct": 7.77,
+            "largest_charge_spilling_pct": 1.81,
+            "max_grid_change_minus_ICOHP_eV": 0.0,
+            "max_grid_change_ICOBI": 0.0
+          }
+        },
+        "24": {
+          "sp": {
+            "largest_total_spilling_pct": 7.7,
+            "largest_charge_spilling_pct": 1.8,
+            "max_grid_change_minus_ICOHP_eV": 0.0,
+            "max_grid_change_ICOBI": 0.0
+          }
+        }
+      }
+    }
+  },
+  "LOBSTER_fine_grid_endpoint_deltas": {
+    "16": {
+      "sp": {
+        "1NN long": {
+          "metric_order": [
+            "minus_ICOHP_eV",
+            "ICOBI"
+          ],
+          "means_by_endpoint": [
+            [
+              1.17635,
+              0.26774
+            ],
+            [
+              1.4587766666666664,
+              0.34852
+            ]
+          ],
+          "difference_585_minus_550": [
+            0.2824266666666664,
+            0.08078000000000002
+          ]
+        },
+        "1NN short": {
+          "metric_order": [
+            "minus_ICOHP_eV",
+            "ICOBI"
+          ],
+          "means_by_endpoint": [
+            [
+              2.0156,
+              0.51409
+            ],
+            [
+              1.7008733333333332,
+              0.42214
+            ]
+          ],
+          "difference_585_minus_550": [
+            -0.3147266666666668,
+            -0.09195000000000003
+          ]
+        }
+      }
+    },
+    "24": {
+      "sp": {
+        "1NN long": {
+          "metric_order": [
+            "minus_ICOHP_eV",
+            "ICOBI"
+          ],
+          "means_by_endpoint": [
+            [
+              1.17621,
+              0.26775
+            ],
+            [
+              1.4588,
+              0.3486
+            ]
+          ],
+          "difference_585_minus_550": [
+            0.2825900000000001,
+            0.08085000000000003
+          ]
+        },
+        "1NN short": {
+          "metric_order": [
+            "minus_ICOHP_eV",
+            "ICOBI"
+          ],
+          "means_by_endpoint": [
+            [
+              2.01553,
+              0.51409
+            ],
+            [
+              1.7009733333333334,
+              0.42221
+            ]
+          ],
+          "difference_585_minus_550": [
+            -0.3145566666666666,
+            -0.09188000000000007
+          ]
+        }
+      }
+    }
+  },
+  "LOBSTER_projection": "Semiquantitative two-center s/p projections"
+}

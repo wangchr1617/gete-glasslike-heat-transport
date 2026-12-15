@@ -10,18 +10,13 @@ import os
 import matplotlib
 
 from gete_transport.paths import ROOT
+from gete_transport.plotting import style as ms
 from gete_transport.plotting.style import output_path, save_figure
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-import seaborn as sns
 from matplotlib.colors import TwoSlopeNorm
-
-from gete_transport.plotting.style import (
-    apply_style,
-    temperature_color,
-)
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = ROOT
@@ -30,20 +25,8 @@ OUTPUT_STEM = str(output_path("fig_02_pjt_dynamics"))
 OUTPUT = f"{OUTPUT_STEM}.png"
 TEMPERATURES = (550, 585, 650)
 REPLICAS = {550: (1, 2, 3), 585: (1, 2, 3, 4, 5, 6), 650: (1, 2, 3)}
-COLORS = {
-    "navy": "#33539E",
-    "sky": "#6094C3",
-    "lavender": "#8877B1",
-    "pink": "#E9B7D4",
-    "mauve": "#A45280",
-    "grey": "#999999",
-}
-TEMP_COLORS = {t: temperature_color(t) for t in TEMPERATURES}
-TEMP_MARKERS = {550: "o", 585: "s", 650: "D"}
-
-sns.set_style("ticks")
-sns.set_context("paper", font_scale=1.15)
-apply_style()
+TEMP_COLORS = dict(zip(TEMPERATURES, ms.TRIPLE))
+ms.apply_panel_style(7.6)
 
 
 def read_csv(path: str) -> dict[str, np.ndarray]:
@@ -88,79 +71,67 @@ for temperature in TEMPERATURES:
     }
 
 
-def aggregate(key: str) -> tuple[np.ndarray, np.ndarray]:
-    values = [np.asarray([entry[key] for entry in summaries[t]], dtype=float) for t in TEMPERATURES]
-    return np.asarray([np.mean(v) for v in values]), np.asarray([sem(v) for v in values])
-
-
-local, local_sem = aggregate("mean_local_pjt_A")
-collective, collective_sem = aggregate("mean_collective_order_ratio")
-tau_local, tau_local_sem = aggregate("connected_relaxation_time_ps")
-tau_collective, tau_collective_sem = aggregate("collective_relaxation_time_ps")
-low, low_sem = aggregate("low_frequency_weight_0_0p5_THz")
-
-fig = plt.figure(figsize=(7.2, 3.05))
-grid = fig.add_gridspec(
-    1,
-    3,
-    width_ratios=(1.16, 1.48, 1.16),
-    wspace=0.2,
-    left=0.070,
-    right=0.992,
-    bottom=0.21,
-    top=0.90,
-)
-
-# (a) Seven independent temperature means.
-ax = fig.add_subplot(grid[0, 0])
-with (ROOT / "data/pjt/native_pjt_7temp_summary.json").open() as stream:
-    points = json.load(stream)["points"]
-offsets = [(-4, 5), (-5, 1), (4, 1), (4, 9), (1, -11), (5, 4), (-3, 5)]
-for index, (point, offset) in enumerate(zip(points, offsets, strict=True)):
+# (a) The temperature series and its independent-trajectory errors.
+points = json.loads((ROOT / "data/pjt/native_pjt_7temp_summary.json").read_text())["points"]
+assert [p["temperature_K"] for p in points] == [550, 570, 580, 585, 590, 600, 650]
+for point in points:
     t = point["temperature_K"]
-    x, y = (point[key] for key in ("mean_local_pjt_A", "mean_collective_order_ratio"))
-    color = plt.cm.colors.LinearSegmentedColormap.from_list(
-        "pjt", ["#33539E", "#8877B1", "#A45280"]
-    )(index / 6)
+    if t in summaries:
+        for field in ("mean_local_pjt_A", "mean_collective_order_ratio"):
+            sample = np.array([r[field] for r in summaries[t]])
+            np.testing.assert_allclose(
+                [sample.mean(), sem(sample)], [point[field]["mean"], point[field]["sem"]]
+            )
+fig = plt.figure(figsize=(7.32, 2.85))
+ax = fig.add_axes([0.066, 0.162, 0.230, 0.739])
+x = [p["mean_local_pjt_A"]["mean"] for p in points]
+y = [p["mean_collective_order_ratio"]["mean"] for p in points]
+temps = [p["temperature_K"] for p in points]
+colors = ms.TEMPERATURE_CMAP
+offsets = [(-5, 4), (-5, 2), (5, 1), (5, 9), (0, -10), (6, 4), (-4, 6)]
+for i, (t, p) in enumerate(zip(temps, points)):
+    c = colors(i / 6)
     ax.errorbar(
-        x["mean"],
-        y["mean"],
-        xerr=x["sem"],
-        yerr=y["sem"],
+        x[i],
+        y[i],
+        xerr=p["mean_local_pjt_A"]["sem"],
+        yerr=p["mean_collective_order_ratio"]["sem"],
         fmt="D" if t == 585 else "o",
-        color=color,
-        mfc=color if t == 585 else "white",
-        capsize=1.6,
         markersize=4,
+        mfc=c if t == 585 else "white",
+        mec=c,
+        ecolor=c,
+        capsize=1.6,
+        elinewidth=0.8,
+        zorder=3,
     )
     ax.annotate(
         f"{t} K",
-        (x["mean"], y["mean"]),
-        xytext=offset,
+        (x[i], y[i]),
+        xytext=offsets[i],
         textcoords="offset points",
-        color=color,
-        fontsize=6.8,
-        ha="right" if index in (0, 1, 6) else "left",
+        ha="right" if i in (0, 1, 6) else "left",
         va="center",
+        fontsize=7.0,
+        color=ms.TEXT_DARK,
         fontweight="bold" if t == 585 else "normal",
     )
 ax.set(
     xlim=(0.339, 0.363),
     ylim=(0, 0.54),
+    xticks=[0.34, 0.35, 0.36],
+    yticks=np.arange(0, 0.51, 0.1),
     xlabel="Mean local PJT amplitude (Å)",
-    ylabel="Collective/local PJT ratio",
+    ylabel=r"Collective/local PJT ratio $R$",
 )
-ax.set_title("(a)", fontsize=9, fontweight="bold", pad=3)
+ax.set_title("(a)", fontsize=9, fontweight="bold", pad=2)
+ms.style_axes(ax)
 
-# (b) Replica-resolved local and collective connected correlations.
-# Fixed inset geometry avoids the excessive whitespace that nested constrained
-# layouts can create for heatmaps with different physical time windows.
-panel_b = fig.add_subplot(grid[0, 1])
-panel_b.set_axis_off()
-panel_b.set_title("(b)", fontsize=9, fontweight="bold", pad=3)
-ax_local = panel_b.inset_axes([0.07, 0.63, 0.79, 0.29])
-ax_collective = panel_b.inset_axes([0.07, 0.08, 0.79, 0.29])
-cax = panel_b.inset_axes([0.905, 0.08, 0.026, 0.84])
+# (b) Twelve rows in each map. The original time windows and normalization
+# are retained. The diverging color scale centers at zero.
+ax_local = fig.add_axes([0.393, 0.648, 0.202, 0.253])
+ax_collective = fig.add_axes([0.393, 0.162, 0.202, 0.253])
+cax = fig.add_axes([0.611, 0.162, 0.010, 0.722])
 local_rows = np.asarray([row for t in TEMPERATURES for row in correlations[t]["C_self_connected"]])
 collective_rows = np.asarray(
     [row for t in TEMPERATURES for row in correlations[t]["C_collective_connected"]]
@@ -174,7 +145,7 @@ image = ax_local.imshow(
     aspect="auto",
     origin="upper",
     extent=(time[local_use][0], time[local_use][-1], 11.5, -0.5),
-    cmap="PuOr_r",
+    cmap=ms.DIVERGING,
     norm=norm,
     interpolation="nearest",
     rasterized=True,
@@ -184,7 +155,7 @@ ax_collective.imshow(
     aspect="auto",
     origin="upper",
     extent=(time[collective_use][0], time[collective_use][-1], 11.5, -0.5),
-    cmap="PuOr_r",
+    cmap=ms.DIVERGING,
     norm=norm,
     interpolation="nearest",
     rasterized=True,
@@ -195,22 +166,21 @@ for heat_axis in (ax_local, ax_collective):
     heat_axis.set_ylim(11.5, -0.5)
 ax_local.set_yticks((1, 5.5, 10), labels=("550", "585", "650"))
 ax_collective.set_yticks((1, 5.5, 10), labels=("550", "585", "650"))
-ax_local.set_xlabel("Lag time (ps)", labelpad=3)
+ax_local.set_xticks(np.arange(0, 0.51, 0.1))
+ax_local.set_xlabel("Lag time (ps)", labelpad=1)
 ax_collective.set_xlabel("Lag time (ps)", labelpad=3)
 ax_local.set_ylabel("T (K)", labelpad=2)
 ax_collective.set_ylabel("T (K)", labelpad=2)
-ax_local.set_title("Local", fontsize=8.0, fontweight="bold", loc="center", pad=2)
-ax_collective.set_title("Collective", fontsize=8.2, fontweight="bold", loc="center", pad=2)
+ax_local.set_title("(b)  Local", fontsize=9, fontweight="bold", loc="center", pad=2)
+ax_collective.set_title("Collective", fontsize=8.4, fontweight="bold", loc="center", pad=2)
 colorbar = fig.colorbar(image, cax=cax)
-colorbar.ax.set_title(r"$C_{\rm conn}$", fontsize=8.2, pad=5)
+colorbar.set_ticks([-0.25, 0, 0.5, 1], labels=["−0.25", "0", "0.5", "1"])
+colorbar.ax.set_title(r"$C_{\rm conn}$", fontsize=8.2, pad=6)
 colorbar.ax.tick_params(direction="in", length=3.0, width=0.6, labelsize=6.8)
 
-# Align the central heatmaps with the adjacent panels.
-pos = panel_b.get_position()
-panel_b.set_position([pos.x0 - 0.01, pos.y0, pos.width, pos.height])
 
-# (c) A common quantitative ordinate allows direct comparison of the spectra.
-ax = fig.add_subplot(grid[0, 2])
+# (c) Identical frequency grid for the three independent trajectory groups.
+ax = fig.add_axes([0.757, 0.162, 0.231, 0.739])
 frequency = reference_frequency
 use = (frequency >= 0) & (frequency <= 5.0)
 frequency = frequency[use]
@@ -244,12 +214,4 @@ save_figure(
 
 plt.close(fig)
 
-for index, temperature in enumerate(TEMPERATURES):
-    print(
-        f"{temperature} K: local={local[index]:.5f}+/-{local_sem[index]:.5f} A; "
-        f"collective/local={collective[index]:.4f}+/-{collective_sem[index]:.4f}; "
-        f"tau_local={tau_local[index]:.4f}+/-{tau_local_sem[index]:.4f} ps; "
-        f"tau_collective={tau_collective[index]:.3f}+/-{tau_collective_sem[index]:.3f} ps; "
-        f"W_0-0.5={low[index]:.4f}+/-{low_sem[index]:.4f}"
-    )
 print(f"Saved: {OUTPUT}")

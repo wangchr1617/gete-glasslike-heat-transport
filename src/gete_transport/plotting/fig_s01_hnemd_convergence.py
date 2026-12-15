@@ -10,6 +10,7 @@ import matplotlib
 
 from gete_transport.io import native_kappa_path
 from gete_transport.paths import ROOT
+from gete_transport.plotting import style as ms
 from gete_transport.plotting.style import output_path, save_figure
 
 matplotlib.use("Agg")
@@ -17,11 +18,9 @@ import os
 
 import matplotlib.pyplot as plt
 import numpy as np
-import seaborn as sns
 
 from gete_transport.plotting.style import (
     apply_style,
-    temperature_color,
 )
 
 # === Paths ===
@@ -36,25 +35,12 @@ TEMPS_PLOT = [300, 585, 800]
 OUTPUT_INTERVAL = 1000
 TIME_STEP_FS = 1.0
 
-# === Color palette (project standard) ===
-C = {
-    "navy": "#6FA8C9",
-    "sky": "#A9CFE5",
-    "lavender": "#B5A2D4",
-    "pink": "#E8B5C8",
-    "mauve": "#9F91C7",
-    "grey": "#78838F",
-}
-
-# === Styling ===
-sns.set_style("ticks")
-sns.set_context("paper", font_scale=1.15)
 apply_style()
 
 TEMP_STYLES = {
-    300: {"color": temperature_color(300), "marker": "o", "ls": "-"},
-    585: {"color": temperature_color(585), "marker": "s", "ls": "--"},
-    800: {"color": temperature_color(800), "marker": "^", "ls": ":"},
+    300: {"color": ms.DEEP_BLUE, "marker": "o", "ls": "-"},
+    585: {"color": ms.LAVENDER, "marker": "s", "ls": "--"},
+    800: {"color": ms.ROSE, "marker": "^", "ls": ":"},
 }
 
 
@@ -101,8 +87,6 @@ for ax_idx, (direction, label, title_label) in enumerate(
     ax = axes[ax_idx]
     for temp in TEMPS_PLOT:
         result = load_hnemd_estimator(temp, direction)
-        if result is None:
-            continue
         time_ns, running_avg, final_k, final_err = result
         style = TEMP_STYLES[temp]
 
@@ -144,8 +128,6 @@ print("-" * 60)
 for temp in TEMPS_PLOT:
     for direction in ["para", "perp"]:
         result = load_hnemd_estimator(temp, direction)
-        if result is None:
-            continue
         time_ns, running_avg, final_k, final_err = result
         idx_1ns = np.searchsorted(time_ns, 1.0)
         idx_2ns = np.searchsorted(time_ns, 2.0)

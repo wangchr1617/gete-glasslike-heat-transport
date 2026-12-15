@@ -1,0 +1,28 @@
+{
+  "kind": "q7",
+  "shape": [
+    1,
+    1,
+    7
+  ],
+  "h": 0.01,
+  "site": 0,
+  "axis": 1,
+  "direction": [
+    0.0,
+    1.0,
+    0.0
+  ],
+  "sign": -1,
+  "displacement_A": [
+    -0.0,
+    -0.01,
+    -0.0
+  ],
+  "mesh": [
+    12,
+    12,
+    2
+  ],
+  "symmetry_mesh_irreducible_points": 148
+}

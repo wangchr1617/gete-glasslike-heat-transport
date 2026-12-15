@@ -1,4 +1,4 @@
-"""Rebuild tensor, PJT and GKMA tables from archived numerical outputs."""
+"""Rebuild Tables S1–S6 and supporting data from archived numerical outputs."""
 
 import argparse
 import json
@@ -171,6 +171,86 @@ def modal():
     return rows, modes, bins
 
 
+def nep_pbe_response():
+    """Table S6 at the 550 K metric, with the same 0.01 Å step for both models."""
+    pbe = ROOT / "data/pbe_dft_check"
+    shells = read_csv(ROOT / "data/static_pair_decomp/pair_shells.csv")
+    pairs = read_csv(pbe / "dft_vs_nep_pairs.csv")
+    first = {
+        "NEP": {
+            r["category"]: r
+            for r in shells
+            if r["cell"] == "550" and r["step_A"] == "0.01" and r["category"].startswith("1NN ")
+        },
+        "PBE": {
+            r["group"]: r
+            for r in pairs
+            if r["model"] == "DFT_54_periodic"
+            and r["step_A"] == "0.01"
+            and r["group"].startswith("1NN ")
+        },
+    }
+    # The two lowest ordered branches come from the commensurate cell. The
+    # 54-atom interpolations and the one-axis half-step check are distinct rows.
+    modes = sorted(
+        (
+            r
+            for r in read_csv(pbe / "dft_vs_nep_q001_7.csv")
+            if r["model"] == "DFT_14_commensurate" and r["q"] == "0,0,1/7"
+        ),
+        key=lambda r: int(r["branch"]),
+    )
+    if [r["branch"] for r in modes] != ["1", "2"]:
+        raise ValueError("Expected two commensurate branches at (0,0,1)/7")
+
+    models = {}
+    for name, prefix in (("NEP", "NEP"), ("PBE", "DFT")):
+        suffix = "_native_axis_mean" if name == "NEP" else ""
+        model = {}
+        for component, axis in (("longitudinal", "L"), ("transverse", "T")):
+            key = f"delta_{component}{suffix}_eV_A2"
+            values = {g: float(first[name]["1NN " + g][key]) for g in ("short", "long")}
+            model[f"delta_k{axis}_eV_A2"] = values
+            model[f"loss_to_gain_{axis}"] = abs(values["short"] / values["long"])
+        model["branches"] = [
+            dict(
+                branch=int(r["branch"]),
+                nu_550_THz=float(r[f"{prefix}_550_THz"]),
+                nu_585_THz=float(r[f"{prefix}_585_THz"]),
+                delta_lambda_meV_amu_A2=float(r[f"{prefix}_delta_meV_amu_A2"]),
+            )
+            for r in modes
+        ]
+        models[name] = model
+
+    electronic = read_csv(pbe / "electronic_summary.csv")
+    sites = {}
+    for t in ("550", "585"):
+        rows = [
+            r for r in electronic if r["endpoint"] == f"cell-550-internal-{t}" and r["k"] == "24"
+        ]
+        (tensor,) = [r for r in rows if r["kind"] == "response"]
+        site = {"min_cos2": float(modes[0][f"NEP_DFT_subspace_min_cos2_{t}"])}
+        for key, field in (("Zstar_Ge_e", "Zstar_Ge"), ("epsilon_infinity", "epsilon")):
+            site[key] = dict(
+                axial=float(tensor[field + "_axis"]), basal=float(tensor[field + "_plane"])
+            )
+        bonds = [
+            r
+            for r in rows
+            if r["kind"] == "bond" and r["basis"] == "sp" and r["grid"] == "grid-4001"
+        ]
+        for field in ("minus_ICOHP_eV", "ICOBI"):
+            site[field] = {}
+            for group in ("short", "long"):
+                values = [float(r[field]) for r in bonds if r["group"] == "1NN " + group]
+                if len(values) != 3:
+                    raise ValueError(f"Expected three equivalent {group} bonds at {t} K sites")
+                site[field][group] = float(np.mean(values))
+        sites[t] = site
+    return dict(metric_K=550, step_A=0.01, q="(0,0,1)/7", models=models, sites=sites)
+
+
 def additional_tables(output):
     pjt_root = ROOT / "data/pjt"
     points = json.loads((pjt_root / "native_pjt_7temp_summary.json").read_text())["points"]
@@ -218,7 +298,7 @@ def additional_tables(output):
             (-0.2, "count_nu_lt_minus_0p2_THz"),
         ]:
             assert np.count_nonzero(nu < threshold) == int(row[field])
-    write_csv(output / "table_s3_signed_frequency_counts.csv", counts)
+    write_csv(output / "table_s5_signed_frequency_counts.csv", counts)
 
     supplemental = ROOT / "data"
     direction = supplemental / "directional_gk"
@@ -226,32 +306,37 @@ def additional_tables(output):
     large = json.loads((direction / "large_cell_rtc_summary.json").read_text())["estimates"][
         "hann_50ps"
     ]
-    (output / "table_s2_directional_gk.json").write_text(
+    (output / "table_s4_directional_gk.json").write_text(
         json.dumps({"686_atom_GKMA": small, "23040_atom_GK": large}, indent=2) + "\n"
     )
     bench = supplemental / "benchmark"
     gpu = json.loads((bench / "gpu_archive.json").read_text())
     cpu = json.loads((bench / "timing.json").read_text())
-    (output / "table_s5_benchmark.json").write_text(
+    for run in gpu["runs"]:
+        run["production_wall_hours"] = run["production_wall_seconds"] / 3600
+    (output / "table_s2_benchmark.json").write_text(
         json.dumps({"gpu_archive": gpu, "cpu_timing": cpu}, indent=2) + "\n"
     )
 
 
 def rebuild(output):
     output = output_dir(output) / "tables"
-    write_csv(output / "tensor_transport.csv", native())
+    write_csv(output / "table_s1_tensor_transport.csv", native())
     write_csv(output / "fixed_metric_conductivity_sample_sem.csv", fixed())
     grouped, replicas = pjt()
     write_csv(output / "pjt_summary.csv", grouped)
     write_csv(output / "pjt_relaxation_sensitivity.csv", replicas)
     rows, modes, bins = modal()
-    write_csv(output / "modal_summary.csv", rows)
+    write_csv(output / "table_s3_modal_summary.csv", rows)
     write_csv(output / "modal_contributions.csv", modes)
     write_csv(output / "signed_frequency_density.csv", bins)
     from gete_transport.postprocess.vacf_centroids import rebuild as rebuild_centroids
 
     rebuild_centroids(output.parent)
     additional_tables(output)
+    (output / "table_s6_nep_pbe_response.json").write_text(
+        json.dumps(nep_pbe_response(), indent=2, allow_nan=False) + "\n"
+    )
     print(f"Rebuilt tables: {output}")
 
 

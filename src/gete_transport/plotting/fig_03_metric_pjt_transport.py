@@ -10,12 +10,12 @@ from pathlib import Path
 import matplotlib
 
 from gete_transport.paths import ROOT
+from gete_transport.plotting import style as ms
 from gete_transport.plotting.style import output_path, save_figure
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-import seaborn as sns
 
 from gete_transport.plotting.style import (
     apply_style,
@@ -26,13 +26,6 @@ HNEMD = ROOT / "data/fixed_metric"
 PJT = ROOT / "data/pjt" / "replicas"
 OUTPUT = output_path("fig_03_metric_pjt_transport.png")
 
-COLORS = {
-    "navy": "#33539E",
-    "sky": "#6094C3",
-    "lavender": "#8877B1",
-    "light_lavender": "#CFC8E2",
-    "grey": "#999999",
-}
 CONDITIONS = {
     550: (("Native", "native_metric"), ("Cubic", "cubic_metric")),
     585: (
@@ -43,9 +36,9 @@ CONDITIONS = {
     650: (("Native", "native_metric"), ("Rhombohedral", "rhombo_metric")),
 }
 SERIES = (
-    ("kappa_perp", "kappa_perp_sem", -0.13, "s", COLORS["navy"], r"$\kappa_\perp$"),
-    ("kappa_para", "kappa_para_sem", +0.13, "o", COLORS["sky"], r"$\kappa_\parallel$"),
-    ("kappa_trace", "kappa_trace_sem", 0.0, "D", COLORS["lavender"], r"$\kappa_{\rm tr}$"),
+    ("kappa_perp", "kappa_perp_sem", -0.13, "s", ms.DEEP_BLUE, r"$\kappa_\perp$"),
+    ("kappa_para", "kappa_para_sem", +0.13, "o", ms.LAVENDER, r"$\kappa_\parallel$"),
+    ("kappa_trace", "kappa_trace_sem", 0.0, "D", ms.ROSE, r"$\kappa_{\rm tr}$"),
 )
 
 
@@ -85,8 +78,6 @@ def order_values(temperature: int, metric: str) -> np.ndarray:
     return np.asarray(values)
 
 
-sns.set_style("ticks")
-sns.set_context("paper", font_scale=1.15)
 apply_style()
 
 fig = plt.figure(figsize=(7.0, 4.0))
@@ -160,7 +151,8 @@ for column, (temperature, conditions) in enumerate(CONDITIONS.items()):
             values,
             s=11,
             marker="o",
-            facecolor=COLORS["light_lavender"],
+            facecolor=ms.LAVENDER,
+            alpha=0.65,
             edgecolor="white",
             linewidth=0.3,
             zorder=3,
@@ -172,10 +164,10 @@ for column, (temperature, conditions) in enumerate(CONDITIONS.items()):
             linestyle="none",
             marker="s",
             markersize=5.8,
-            markerfacecolor="white",
-            markeredgecolor=COLORS["lavender"],
+            markerfacecolor="none",
+            markeredgecolor=ms.LAVENDER,
             markeredgewidth=1.15,
-            color=COLORS["lavender"],
+            color=ms.LAVENDER,
             capsize=2.5,
             capthick=0.9,
             elinewidth=0.9,

@@ -1,4 +1,4 @@
-"""Render four main figures and eight supplemental figures using Matplotlib."""
+"""Render four main figures and ten supplemental figures using Matplotlib."""
 
 import argparse
 import os
@@ -19,8 +19,10 @@ FIGURES = {
     "S6": "fig_s06_signed_frequencies",
     "S7": "fig_s07_finite_q_reprojection",
     "S8": "fig_s08_vacf_decay",
-    "S10": "fig_s10_modal_descriptors",
-    "S11": "fig_s11_phonon_participation",
+    "S10": "fig_s10_static_pairs",
+    "S11": "fig_s11_pbe_response",
+    "S12": "fig_s12_modal_descriptors",
+    "S13": "fig_s13_phonon_participation",
 }
 
 
@@ -39,6 +41,10 @@ def main():
         MPLCONFIGDIR=str(out / "_mplconfig"),
         OMP_NUM_THREADS="1",
         OPENBLAS_NUM_THREADS="1",
+        VECLIB_MAXIMUM_THREADS="1",
+        MKL_NUM_THREADS="1",
+        NUMEXPR_NUM_THREADS="1",
+        RAYON_NUM_THREADS="1",
     )
     for label, module in FIGURES.items():
         if args.only and label not in args.only:

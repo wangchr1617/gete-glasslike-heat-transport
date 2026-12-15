@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Fig. S11: Effective phonon dispersion and participation.
+Fig. S13: Effective phonon dispersion and participation.
 Phonon band structure coloured by participation ratio PPR — 9 temperatures.
 PPR = 1: equal Ge/Te species weights; PPR = 0.5: one-species weight.
 This two-species measure does not classify propagation or spatial localization.
@@ -8,7 +8,7 @@ This two-species measure does not classify propagation or spatial localization.
 Data: HiPhive CS FORCE_CONSTANTS (primitive cell, 7³ supercell).
 k-path: Standard R3m primitive-cell path, densified from seekpath anchors.
 
-Requires: conda activate thc (phonopy + ase + seekpath).
+Uses the archived second-order force constants with Phonopy and SeeK-path.
 """
 
 import matplotlib
@@ -23,7 +23,6 @@ import os
 
 import matplotlib.pyplot as plt
 import numpy as np
-import seaborn as sns
 import seekpath
 
 from gete_transport.plotting.style import (
@@ -35,7 +34,7 @@ from gete_transport.plotting.style import (
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = ROOT
 WTE_RTA = os.path.join(PROJECT_ROOT, "data", "force_constants")
-OUTPUT = str(output_path("fig_s11_phonon_participation.png"))
+OUTPUT = str(output_path("fig_s13_phonon_participation.png"))
 
 # === Constants ===
 TEMPS = [300, 400, 500, 550, 585, 600, 650, 700, 800]
@@ -46,8 +45,6 @@ DENSIFY = 4  # insert DENSIFY-1 extra points between each seekpath anchor pair
 
 # === Styling ===
 GREY = "#78838F"
-sns.set_style("ticks")
-sns.set_context("paper", font_scale=1.15)
 apply_style()
 
 
@@ -213,7 +210,7 @@ for iT, T in enumerate(TEMPS):
     ax.tick_params(axis="y", labelsize=7.2)
     ax.set_xlim(all_dist[0], all_dist[-1])
 
-    ax.set_title(f"{T} K", fontsize=8, fontweight="bold", loc="center", pad=4)
+    ax.set_title(f"({chr(97 + iT)})  {T} K", fontsize=8, fontweight="bold", loc="center", pad=4)
     ax.set_ylabel("Frequency (THz)", fontsize=8, labelpad=4)
 
 # Hide redundant labels

@@ -19,7 +19,8 @@ from matplotlib.lines import Line2D
 from scipy.spatial import Voronoi
 
 from gete_transport.paths import ROOT
-from gete_transport.plotting.style import apply_style, output_path, save_figure, temperature_color
+from gete_transport.plotting import style as ms
+from gete_transport.plotting.style import output_path, save_figure
 
 SUMMARY_JSON = ROOT / "data/reprojection/summary.json"
 REPROJ_JSON = SUMMARY_JSON.with_name("comparison.json")
@@ -104,7 +105,7 @@ def rotation_align_polar_up(
 
 
 def draw_brillouin_zone_panel(ax: plt.Axes, cell_a: np.ndarray) -> None:
-    """Render frameless 3D First Brillouin Zone of rhombohedral GeTe in PRB blue-rose palette."""
+    """Render frameless 3D First Brillouin Zone of rhombohedral GeTe."""
     b_mat, faces = build_brillouin_zone(cell_a)
     rot = rotation_align_polar_up(b_mat, elev_deg=18.5, azim_deg=26.0)
 
@@ -139,14 +140,20 @@ def draw_brillouin_zone_panel(ax: plt.Axes, cell_a: np.ndarray) -> None:
     for _, xy, _ in back_polys:
         ax.add_patch(
             mpatches.Polygon(
-                xy, closed=True, facecolor="#F2F5FA", edgecolor="none", alpha=0.45, zorder=1
+                xy, closed=True, facecolor=ms.BG_FERRO, edgecolor="none", alpha=0.45, zorder=1
             )
         )
 
     for ka, kb in pure_back_edges:
         pa, pb = proj(np.array(ka)), proj(np.array(kb))
         ax.plot(
-            [pa[0], pb[0]], [pa[1], pb[1]], color="#A2AEC2", lw=0.65, ls="--", alpha=0.72, zorder=2
+            [pa[0], pb[0]],
+            [pa[1], pb[1]],
+            color=ms.STEEL_BLUE,
+            lw=0.65,
+            ls="--",
+            alpha=0.72,
+            zorder=2,
         )
 
     # Polar axis [111]_pc
@@ -155,7 +162,7 @@ def draw_brillouin_zone_panel(ax: plt.Axes, cell_a: np.ndarray) -> None:
     ax.plot(
         [pz_neg[0], pz_pos[0]],
         [pz_neg[1], pz_pos[1]],
-        color="#617184",
+        color=ms.COOL_SLATE,
         lw=0.75,
         ls="-.",
         alpha=0.50,
@@ -165,7 +172,9 @@ def draw_brillouin_zone_panel(ax: plt.Axes, cell_a: np.ndarray) -> None:
     # Subtle radial guides toward L faces
     for lf in ((0.5, 0, 0), (0, 0.5, 0), (0, 0, 0.5)):
         pl = proj(np.array(lf) @ b_mat)
-        ax.plot([0.0, pl[0]], [0.0, pl[1]], color="#637EB5", lw=0.45, ls=":", alpha=0.35, zorder=3)
+        ax.plot(
+            [0.0, pl[0]], [0.0, pl[1]], color=ms.STEEL_BLUE, lw=0.45, ls=":", alpha=0.35, zorder=3
+        )
 
     # Wave-vector stars on exact 7x7x7 primitive reciprocal grid
     q001_fracs = [(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)]
@@ -184,7 +193,7 @@ def draw_brillouin_zone_panel(ax: plt.Axes, cell_a: np.ndarray) -> None:
     for _, kind, pv in star_items:
         if kind == "gamma":
             ax.scatter(
-                0.0, 0.0, s=28, facecolor="#8877B1", edgecolor="white", linewidth=0.75, zorder=10
+                0.0, 0.0, s=28, facecolor=ms.DEEP_PLUM, edgecolor="white", linewidth=0.75, zorder=10
             )
         elif kind == "q001":
             ax.annotate(
@@ -193,7 +202,7 @@ def draw_brillouin_zone_panel(ax: plt.Axes, cell_a: np.ndarray) -> None:
                 xytext=(0.0, 0.0),
                 arrowprops=dict(
                     arrowstyle="-|>,head_length=0.28,head_width=0.16",
-                    color="#33539E",
+                    color=ms.DEEP_BLUE,
                     lw=1.45,
                     shrinkA=2.4,
                     shrinkB=1.4,
@@ -204,7 +213,7 @@ def draw_brillouin_zone_panel(ax: plt.Axes, cell_a: np.ndarray) -> None:
                 pv[0],
                 pv[1],
                 s=25,
-                facecolor="#33539E",
+                facecolor=ms.DEEP_BLUE,
                 edgecolor="white",
                 linewidth=0.65,
                 zorder=11 if pv[2] >= 0 else 8,
@@ -216,7 +225,7 @@ def draw_brillouin_zone_panel(ax: plt.Axes, cell_a: np.ndarray) -> None:
                 xytext=(0.0, 0.0),
                 arrowprops=dict(
                     arrowstyle="-|>,head_length=0.30,head_width=0.17",
-                    color="#AD628F",
+                    color=ms.ROSE,
                     lw=1.55,
                     shrinkA=2.4,
                     shrinkB=1.4,
@@ -228,7 +237,7 @@ def draw_brillouin_zone_panel(ax: plt.Axes, cell_a: np.ndarray) -> None:
                 pv[1],
                 s=27,
                 marker="D",
-                facecolor="#AD628F",
+                facecolor=ms.ROSE,
                 edgecolor="white",
                 linewidth=0.65,
                 zorder=11 if pv[2] >= 0 else 8,
@@ -241,7 +250,7 @@ def draw_brillouin_zone_panel(ax: plt.Axes, cell_a: np.ndarray) -> None:
             mpatches.Polygon(
                 xy,
                 closed=True,
-                facecolor="#E2EAF6",
+                facecolor=ms.BG_FERRO,
                 edgecolor="none",
                 alpha=0.14 + 0.09 * nz,
                 zorder=12,
@@ -250,7 +259,7 @@ def draw_brillouin_zone_panel(ax: plt.Axes, cell_a: np.ndarray) -> None:
 
     for ka, kb in front_edges:
         pa, pb = proj(np.array(ka)), proj(np.array(kb))
-        ax.plot([pa[0], pb[0]], [pa[1], pb[1]], color="#33539E", lw=0.85, alpha=0.82, zorder=13)
+        ax.plot([pa[0], pb[0]], [pa[1], pb[1]], color=ms.DEEP_BLUE, lw=0.85, alpha=0.82, zorder=13)
 
     # High-symmetry points
     for label, frac, (dx, dy) in [
@@ -260,7 +269,7 @@ def draw_brillouin_zone_panel(ax: plt.Axes, cell_a: np.ndarray) -> None:
     ]:
         p = proj(np.array(frac) @ b_mat)
         ax.scatter(
-            p[0], p[1], s=17, facecolor="white", edgecolor="#33539E", linewidth=0.85, zorder=15
+            p[0], p[1], s=17, facecolor="white", edgecolor=ms.DEEP_BLUE, linewidth=0.85, zorder=15
         )
         ax.text(
             p[0] + dx,
@@ -268,7 +277,7 @@ def draw_brillouin_zone_panel(ax: plt.Axes, cell_a: np.ndarray) -> None:
             label,
             fontsize=7.6,
             fontweight="bold",
-            color="#33539E",
+            color=ms.DEEP_BLUE,
             ha="left",
             va="center",
             zorder=16,
@@ -279,7 +288,7 @@ def draw_brillouin_zone_panel(ax: plt.Axes, cell_a: np.ndarray) -> None:
         pz_pos[1] + 0.16,
         r"$[111]_{\mathrm{pc}}$",
         fontsize=7.1,
-        color="#617184",
+        color=ms.COOL_SLATE,
         ha="left",
         va="bottom",
         style="italic",
@@ -291,7 +300,7 @@ def draw_brillouin_zone_panel(ax: plt.Axes, cell_a: np.ndarray) -> None:
         r"$\Gamma$",
         fontsize=7.8,
         fontweight="bold",
-        color="#8877B1",
+        color=ms.DEEP_PLUM,
         ha="right",
         va="top",
         zorder=16,
@@ -310,7 +319,7 @@ def draw_brillouin_zone_panel(ax: plt.Axes, cell_a: np.ndarray) -> None:
         Line2D(
             [],
             [],
-            color="#33539E",
+            color=ms.DEEP_BLUE,
             marker="o",
             ms=4.4,
             lw=1.3,
@@ -321,7 +330,7 @@ def draw_brillouin_zone_panel(ax: plt.Axes, cell_a: np.ndarray) -> None:
         Line2D(
             [],
             [],
-            color="#AD628F",
+            color=ms.ROSE,
             marker="D",
             ms=4.1,
             lw=1.3,
@@ -343,7 +352,7 @@ def draw_brillouin_zone_panel(ax: plt.Axes, cell_a: np.ndarray) -> None:
 
 
 def main() -> None:
-    apply_style()
+    ms.apply_panel_style(font_size=8.0)
 
     summary = json.loads(SUMMARY_JSON.read_text())
     reproj = summary["reprojection"]
@@ -351,15 +360,11 @@ def main() -> None:
     sf50 = comp["by_cutoff_ps"]["50"]
     cell_a = read_poscar_lattice(POSCAR_585)
 
-    # Temperature colors (550 K steel blue #637EB5, 585 K lavender #8877B1)
-    c550 = temperature_color(550)
-    c585 = temperature_color(585)
-    c550_edge = "#33539E"
-    c585_edge = "#87446B"
-    c550_light = "#DCE5F4"
-    c585_light = "#E9E2F3"
-
-    fig = plt.figure(figsize=(6.8, 4.95), facecolor="white")
+    # Trajectory temperature is encoded by hue, static contrasts by hatching.
+    c550, c585 = ms.PAIR
+    c550_edge, c585_edge = ms.PAIR
+    c550_light, c585_light = ms.BG_FERRO, ms.BG_PARA
+    fig = plt.figure(figsize=(7.0, 4.95), facecolor="white")
     gs = GridSpec(
         2,
         2,
@@ -372,18 +377,15 @@ def main() -> None:
     ax_a = fig.add_subplot(gs[0, :])
     ax_b = fig.add_subplot(gs[1, 0])
     ax_c = fig.add_subplot(gs[1, 1])
-
-    # ═══════════════════════════════════════════════════════════════════════════
     # PANEL (a): Fixed-basis heating vs Basis replacement vs Static Ge/Cell split
-    # ═══════════════════════════════════════════════════════════════════════════
-    ax_a.tick_params(top=True, right=True)
-    ax_a.axhline(0.0, color="#333333", lw=0.75, zorder=2)
+    ms.style_axes(ax_a, minor_x=False, minor_y=True)
+    ax_a.axhline(0.0, color=ms.SPINE_DARK, lw=0.75, zorder=2)
 
-    # Shading separates the comparison groups
-    ax_a.axvspan(-0.56, 0.56, color="#f7f7f7", alpha=0.9, zorder=0)
-    ax_a.axvspan(4.86, 9.06, color="#f6f4fa", alpha=0.85, zorder=0)
-    ax_a.axvline(0.56, color="#b7b7b7", lw=0.75, ls="--", zorder=1)
-    ax_a.axvline(4.86, color="#b7b7b7", lw=0.75, ls="--", zorder=1)
+    # Shade the fixed-basis and static-reference groups.
+    ax_a.axvspan(-0.56, 0.56, color=ms.BG_NEUTRAL, alpha=0.9, zorder=0)
+    ax_a.axvspan(4.86, 9.06, color=ms.BG_FERRO, alpha=0.85, zorder=0)
+    ax_a.axvline(0.56, color=ms.BORDER_GRAY, lw=0.75, ls="--", zorder=1)
+    ax_a.axvline(4.86, color=ms.BORDER_GRAY, lw=0.75, ls="--", zorder=1)
 
     x_fixed = 0.0
     x_rep = [1.20, 2.20, 3.20, 4.20]
@@ -407,7 +409,7 @@ def main() -> None:
             mean,
             yerr=sem,
             fmt="none",
-            ecolor="#262626",
+            ecolor=ms.TEXT_DARK,
             elinewidth=0.9,
             capsize=2.3,
             zorder=5,
@@ -435,7 +437,7 @@ def main() -> None:
                 mean,
                 yerr=sem,
                 fmt="none",
-                ecolor="#262626",
+                ecolor=ms.TEXT_DARK,
                 elinewidth=0.9,
                 capsize=2.3,
                 zorder=5,
@@ -467,7 +469,7 @@ def main() -> None:
                 mean,
                 yerr=sem,
                 fmt="none",
-                ecolor="#262626",
+                ecolor=ms.TEXT_DARK,
                 elinewidth=0.9,
                 capsize=2.3,
                 zorder=5,
@@ -477,9 +479,9 @@ def main() -> None:
     ax_a.set_ylim(-0.015, 0.122)
 
     # Minimal, quiet single-line zone headers
-    ax_a.text(0.0, 0.115, "Fixed basis", ha="center", va="top", fontsize=7.2, color="#617184")
+    ax_a.text(0.0, 0.115, "Fixed basis", ha="center", va="top", fontsize=7.2, color=ms.COOL_SLATE)
     ax_a.text(
-        2.70, 0.115, "Basis replacement", ha="center", va="top", fontsize=7.2, color="#262626"
+        2.70, 0.115, "Basis replacement", ha="center", va="top", fontsize=7.2, color=ms.TEXT_DARK
     )
     ax_a.text(
         6.96,
@@ -488,14 +490,14 @@ def main() -> None:
         ha="center",
         va="top",
         fontsize=7.2,
-        color="#33539E",
+        color=ms.DEEP_BLUE,
     )
 
     ax_a.set_xticks(
         [x_fixed] + x_rep + x_stat,
         [
             "550 / 585 K",
-            "Archived",
+            "Fitted",
             "Ridge\n8 Å",
             "Ridge\n7.5 Å",
             "Static",
@@ -523,18 +525,12 @@ def main() -> None:
         handlelength=1.2,
     )
     ax_a.set_title("(a)", loc="center", fontsize=9.2, fontweight="bold", pad=5)
-
-    # ═══════════════════════════════════════════════════════════════════════════
     # PANEL (b): Frameless 3D First Brillouin Zone of rhombohedral GeTe
-    # ═══════════════════════════════════════════════════════════════════════════
     draw_brillouin_zone_panel(ax_b, cell_a)
     ax_b.set_title("(b)", loc="center", fontsize=9.2, fontweight="bold", pad=5)
-
-    # ═══════════════════════════════════════════════════════════════════════════
     # PANEL (c): Wave-vector-resolved contribution to archived member remainder
-    # ═══════════════════════════════════════════════════════════════════════════
-    ax_c.tick_params(top=True, right=True)
-    ax_c.axhline(0.0, color="#333333", lw=0.75, zorder=2)
+    ms.style_axes(ax_c, minor_x=False, minor_y=True)
+    ax_c.axhline(0.0, color=ms.SPINE_DARK, lw=0.75, zorder=2)
 
     families = ["q001", "q111", "gamma"]
     fam_labels = ["(0, 0, 1)/7", "(1, 1, 1)/7", r"$\Gamma$"]
@@ -569,7 +565,7 @@ def main() -> None:
                 mean,
                 yerr=sem,
                 fmt="none",
-                ecolor="#262626",
+                ecolor=ms.TEXT_DARK,
                 elinewidth=0.9,
                 capsize=2.0,
                 zorder=5,
@@ -591,7 +587,15 @@ def main() -> None:
     )
     ax_c.set_title("(c)", loc="center", fontsize=9.2, fontweight="bold", pad=5)
 
-    save_figure(fig, OUT_PNG, dpi=600, pad_inches=0.05)
+    save_figure(
+        fig,
+        OUT_PNG,
+        dpi=ms.DPI,
+        pad_inches=0.05,
+        bbox_inches="tight",
+        facecolor="white",
+        edgecolor="none",
+    )
     plt.close(fig)
     print(f"Saved {OUT_PNG}")
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fig. S10: effective-mode group velocities, half-linewidths, and lifetimes.
+"""Fig. S12: effective-mode group velocities, half-linewidths, and lifetimes.
 
 The phono3py HDF5 gamma values are half-linewidths in ordinary-frequency THz.
 Lifetime in ps is 1/(4*pi*gamma), including the conversion to angular frequency.
@@ -33,7 +33,7 @@ from gete_transport.plotting.style import (
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = ROOT
 WTE = os.path.join(PROJECT_ROOT, "data", "force_constants")
-OUTPUT = str(output_path("fig_s10_modal_descriptors.png"))
+OUTPUT = str(output_path("fig_s12_modal_descriptors.png"))
 T_ALL = (300, 400, 500, 550, 585, 600, 650, 700, 800)
 T_LINEWIDTH = (300, 400, 500, 600, 700, 800)
 
@@ -81,7 +81,7 @@ for temperature in T_LINEWIDTH:
     }
     linewidth[temperature] = (frequency[mask], gamma[mask])
 
-output_path("fig_s10_retention_counts.json").write_text(
+output_path("fig_s12_retention_counts.json").write_text(
     json.dumps(retention, indent=2) + "\n", encoding="utf8"
 )
 

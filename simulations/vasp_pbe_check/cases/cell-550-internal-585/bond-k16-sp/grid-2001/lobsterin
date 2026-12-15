@@ -1,0 +1,8 @@
+basisSet pbeVaspFit2015
+basisfunctions Ge 4s 4p
+basisfunctions Te 5s 5p
+COHPstartEnergy -15
+COHPendEnergy 6
+COHPsteps 2001
+gaussianSmearingWidth 0.05
+cohpGenerator from 2.9 to 3.3 type Ge type Te
